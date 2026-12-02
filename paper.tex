@@ -1,0 +1,2219 @@
+% Layout adapted from Gepner and Heller, arXiv:1910.11485v1.
+\documentclass[letterpaper,twoside]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1.5in,bottom=1.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{array,booktabs,tabularx,tikz-cd}
+\usepackage{eucal,dsfont,microtype}
+\usepackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{font=\upshape,nosep,wide=0.5em}
+\setlength{\emergencystretch}{2em}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhf{}
+\fancyhead[LO,RE]{\bfseries\footnotesize\thepage}
+\fancyhead[LE,RO]{\bfseries\footnotesize\rightmark}
+\setlength{\headheight}{1cm}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\newcommand{\mytitle}{The image of the Suslin--Hurewicz homomorphism}
+\newcommand{\myauthor}{Mengzhudong Feng and Haoran Yin}
+\colorlet{myurlcolor}{Aquamarine}
+\colorlet{mylinkcolor}{violet}
+\definecolor{citation}{rgb}{1,.68,.26}
+\usepackage[unicode,pdfstartview=FitH,colorlinks,
+  linkcolor=mylinkcolor!85!black,citecolor=citation!85!black,
+  urlcolor=myurlcolor!85!black,backref=page,linktoc=all,
+  bookmarksopen=true,bookmarksopenlevel=3,bookmarksdepth=3]{hyperref}
+\newcommand{\paperkeywords}{Suslin--Hurewicz homomorphism,
+  Quillen \texorpdfstring{$K$}{K}-theory, Milnor \texorpdfstring{$K$}{K}-theory,
+  \'etale Chern classes, motivic cohomology}
+\hypersetup{pdftitle={\mytitle},pdfauthor={\myauthor},
+  pdfkeywords={\paperkeywords}}
+\usepackage{aliascnt}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newaliascnt{theorem}{equation}
+\newtheorem{theorem}[theorem]{Theorem}
+\aliascntresetthe{theorem}
+\providecommand*{\theoremautorefname}{Theorem}
+
+\newaliascnt{proposition}{equation}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\providecommand*{\propositionautorefname}{Proposition}
+
+\newaliascnt{lemma}{equation}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\providecommand*{\lemmaautorefname}{Lemma}
+
+\newaliascnt{corollary}{equation}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\providecommand*{\corollaryautorefname}{Corollary}
+
+
+\theoremstyle{definition}
+\newaliascnt{remark}{equation}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\providecommand*{\remarkautorefname}{Remark}
+
+\newcommand{\KM}{K^{\mathrm M}}
+\newcommand{\KQ}{K^{\mathrm Q}}
+\newcommand{\Q}{\mathds{Q}}
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gm}{\mathds{G}_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\A}{\mathds{A}}
+\newcommand{\sph}{S_{\mathrm s}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\mathbbm}{\mathds}
+\newcommand{\etalchar}[1]{$^{#1}$}
+
+\title{\mytitle}
+\author{Mengzhudong Feng\thanks{Instanton AI.
+  \href{mailto:research@timfeng.com}{\texttt{research@timfeng.com}}.}%
+  ~ and Haoran Yin\thanks{University of Illinois Urbana-Champaign.
+  \href{mailto:hy42@illinois.edu}{\texttt{hy42@illinois.edu}}.}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove Suslin's conjecture that the image of the Suslin--Hurewicz
+homomorphism $\psi_n\colon\KQ_n(F)\to\KM_n(F)$ equals $(n-1)!\KM_n(F)$
+for every infinite field $F$ and every $n\ge 1$. Away from
+$\operatorname{char}F$, reducing $\psi_n$ modulo $m=\ell^r$ agrees up to
+sign with Soul\'e's \'etale Chern class $c_{n,n}$ on the image of
+$\KQ_n(F)\to K_n(F;\Z/m)$. Using residues on $\A^1$ and Kahn's
+cyclotomic ascent, we show that $c_{n,n}$ has image
+$(n-1)!H^n(F,\mu_m^{\otimes n})$ on all of $K_n(F;\Z/m)$ for odd $\ell$,
+and for sufficiently large $r$ at $\ell=2$ when $-1$ does not lie in the
+$2$-adic cyclotomic image; combined with the theorem of Geisser and
+Levine at the characteristic prime, this proves the conjecture in
+positive characteristic and at all odd primes. In characteristic zero at
+$\ell=2$, we lift mod-$m$ reductions of classes in $\KQ_n(F)$ to the
+effective cover $f_{\lfloor n/2\rfloor+1}\mathrm{KGL}$, deduce
+$2\mid\psi_n$ for $n\ge 3$ from $\operatorname{Sq}^2$, and for $n\ge 5$
+divide $c_n$ by $2$ stably via the motivic Freudenthal theorem of
+Asok--Bachmann--Hopkins before descending from $F(\sqrt{-1})$ by the
+Milnor $K$-theory norm. Over infinite perfect fields, we obtain the same
+image formula for essentially smooth local algebras and determine the
+stabilization kernels in $\pi_m^{\A^1}(\mathrm{BSL}_m)$ away from
+characteristic two.
+
+\paragraph{Key Words.}
+\paperkeywords.
+
+\paragraph{Mathematics Subject Classification 2020.}
+19D45, 19F27, 14F42.
+\end{abstract}
+
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+Let $F$ be an infinite field, and let $\KQ_n(F)$ and $\KM_n(F)$ denote
+its Quillen and Milnor $K$-groups. Consider the canonical homomorphisms
+\[
+ \mu_n\colon\KM_n(F)\longrightarrow\KQ_n(F),\qquad
+ \psi_n\colon\KQ_n(F)\longrightarrow\KM_n(F),
+\]
+where $\mu_n$ sends a Milnor symbol $\{u_1,\dots,u_n\}$ to the product
+$[u_1]\cdots[u_n]$ of unit classes in $\KQ_1(F)=F^\times$, and $\psi_n$
+is the Suslin--Hurewicz homomorphism. By Suslin's homological stability
+theorem \cite[\S2.7 and Theorem~3.4]{Suslin},
+$H_n(\GL_n(F),\Z)\to H_n(\GL(F),\Z)$ is an isomorphism and the quotient
+of $H_n(\GL_n(F),\Z)$ by the image of $H_n(\GL_{n-1}(F),\Z)$ is
+isomorphic to $\KM_n(F)$; orienting this quotient map $p_n$ so that the
+Pontryagin product of $n$ diagonal $\GL_1(F)$-loops maps to their Milnor
+symbol, we normalize $\psi_n=(-1)^{n-1}p_n\circ\operatorname{Hur}$ (as in
+\cite[Proposition~2.2]{AFW}) so that
+\begin{equation}\label{eq:factorial}
+                    \psi_n\circ\mu_n=(n-1)!\,\mathrm{id}.
+\end{equation}
+Suslin proved \eqref{eq:factorial} and asked whether
+$\im(\psi_n)=(n-1)!\KM_n(F)$ \cite[Corollary~4.4 and Question]{Suslin}.
+
+\begin{theorem}\label{thm:main}
+For every infinite field $F$ and every $n\ge 1$,
+\[
+ \im\bigl(\psi_n\colon\KQ_n(F)\longrightarrow\KM_n(F)\bigr)
+                         =(n-1)!\KM_n(F).
+\]
+\end{theorem}
+
+For $n=1,2$, Theorem~\ref{thm:main} follows from \eqref{eq:factorial}.
+In degree three it follows from Suslin's reduction to the degree-three
+Milnor conjecture \cite[Proposition~4.5]{Suslin} and the work of
+Merkurjev and Suslin on indecomposable $K_3$
+\cite[proof of Proposition~11.10]{MS}. Over infinite fields of
+characteristic not $2$ or $3$, R\"ondigs proved the conjecture in degree
+four \cite[Theorem~4.8]{Rondigs}, and Asok, Fasel, and Williams in degree
+five \cite[Theorem~3.19]{AFW}; Theorem~\ref{thm:main} removes these
+characteristic restrictions and gives an independent proof in degrees
+$3,4,5$.
+
+Over an infinite perfect base field $k$, Theorem~\ref{thm:main} implies
+that the canonical epimorphism
+$\mathbf K_n^{\mathrm M}/(n-1)!\twoheadrightarrow\mathbf S_n=\operatorname{coker}(\psi_n)$
+of strictly $\A^1$-invariant sheaves studied in \cite{AFSpheres,AFW} is
+an isomorphism for every $n\ge 2$, giving
+$\im(\psi_n)=(n-1)!\KM_n(R)$ for every essentially smooth local
+$k$-algebra $R$, and when $\operatorname{char}k\ne 2$ determining the
+kernels of $\pi_m^{\A^1}(\mathrm{BSL}_m)\to\mathbf K_m^{\mathrm Q}$ before
+contraction for $m\ge 2$ (Section~\ref{sec:unstable}).
+Section~\ref{sec:methods} compares our proof with the methods of Suslin,
+R\"ondigs, Asok--Fasel--Williams, and Navarro--Navarro.
+
+\paragraph*{Outline of the proof.}
+\leavevmode\pdfbookmark[2]{Outline of the proof}{intro-outline}%
+For $n\ge 3$, Proposition~\ref{prop:units} recovers
+$(n-1)!\KM_n(F)\subseteq\im(\psi_n)$ by evaluating $c_n$ on products of
+unit classes. Conversely, fix $x\in\KQ_n(F)$ and set $N=(n-1)!$; by the
+Chinese remainder theorem, it suffices to show that
+$\ell^{v_\ell(N)}\mid\psi_n(x)$ in $\KM_n(F)$ for each prime $\ell\mid N$.
+When $\ell\ne\operatorname{char}F$ and $m=\ell^r$, Lemma~\ref{lem:compare}
+and the norm-residue isomorphism identify $\psi_n(x)\bmod m$ up to sign
+with $c_{n,n}(r_m x)$, where $r_m\colon\KQ_n(F)\to K_n(F;\Z/m)$ is
+mod-$m$ reduction. The proof then divides into three parts:
+\begin{enumerate}
+\item \emph{Odd primes, $\ell=2$ over nonexceptional fields, and positive
+characteristic (Sections~\ref{sec:transfer} and~\ref{sec:allchar}).}
+When $\ell$ is odd, or when $\ell=2$ and $-1$ lies outside the image
+$\chi_2(G_F)\subseteq\Z_2^\times$ of the $2$-adic cyclotomic character,
+$c_{n,n}$ has image $(n-1)!H^n(F,\mu_m^{\otimes n})$ on all of
+$K_n(F;\Z/m)$ (for every $r\ge 1$ if $\ell$ is odd, and for large $r$ if
+$\ell=2$; Theorem~\ref{thm:good}). By Kahn's cyclotomic ascent
+\cite{KahnDuke} and the norm-residue theorem, $K_n(F;\Z/m)$ (and each
+weight-$w$ summand of Kahn's decomposition $B_F^n$ for $r\ge 2$
+\cite{Kahn}) is generated by products of $n$ units together with
+transfers $\operatorname{Tr}_{E/F}([u_1]\cdots[u_d]B_a)$ ($2a+d=n$,
+$a\ge 1$) with $c_{2a,2a}(B_a)=0$. Deforming a unit factor $u_1$ to
+$1-t+tu_1$ on $\A^1$ reduces transfer compatibility of $c_{n,n}$ via
+residues to $(1-n)c_{n-1,n-1}$ in degree $n-1$, where Riemann--Roch
+without denominators applies (Proposition~\ref{lem:transfer}); thus
+$c_{n,n}$ vanishes on weights $w<n$ and acts as $(-1)^{n-1}(n-1)!$ on
+weight $n$ (Theorem~\ref{thm:coordinate-chern}). In characteristic $p>0$,
+Geisser--Levine \cite{GeisserLevine} gives the $p$-primary part, while
+for odd $p$ the Frobenius omits $-1$ from $\chi_2(G_F)$, so
+Theorem~\ref{thm:good} also covers $\ell=2$ (Corollary~\ref{cor:positive}).
+
+\item \emph{Characteristic zero: divisibility by two for all $n\ge 3$
+(Section~\ref{sec:covers}).}
+When $-1\in\chi_2(G_F)$, classes in $K_n(F;\Z/2^r)$ with nonzero boundary
+in $\KQ_{n-1}(F)[2^r]$ can have nonzero $c_{n,n}$
+(Remark~\ref{rem:real-hopf}), and for $n=3,4$ the class $c_n$ is not
+integrally divisible by $2$ on $\mathrm{BGL}$ (its Bott desuspensions
+restrict to $c_1^2$ and $-3c_1^2$ on $[\mathcal L]-[\mathcal O]$ over
+$\mathrm B\Gm$). Setting $q=\lfloor n/2\rfloor+1$, we lift $r_4 x$ to
+$f_q\mathrm{KGL}$ via Suslin's divisibility theorem over $\overline F$
+(Lemma~\ref{lem:general-lift}). On $X_j=\mathrm{BGL}\langle 2j,j\rangle$
+($j=\lceil n/2\rceil\ge 2$), the motivic Wu formula gives
+$\bar c_{2j-1}=\operatorname{Sq}^2(\bar c_{2j-2})$, whence
+$\bar c_n=\operatorname{Sq}^2(\bar\gamma_n)$ on $X_q$
+(Lemma~\ref{lem:wu-class}). Pulling back along $P^n(2)\to P^n(4)$
+annihilates the bottom-cell restriction and reduces the evaluation to
+$\operatorname{Sq}^2(\tau a)=0$ over $F$, proving $2\mid\psi_n(x)$ for
+$n\ge 3$ (Theorem~\ref{thm:div-two}) and completing $n=3,4$.
+
+\item \emph{Characteristic zero: full $2$-primary divisibility for
+$n\ge 5$ (Section~\ref{sec:stable}).}
+For $n\ge 5$, set $s=\lfloor(n-1)/2\rfloor=n-q\ge 2$. Desuspending $c_n$
+to $X_s=\mathrm{BGL}\langle 2s,s\rangle$ gives
+$(-1)^{n-1}\frac{(n-1)!}{(2s)!}s_{2s}$ with $s_{2s}=s(c_s^2-2c_{2s})$,
+which becomes divisible by $2$ once $c_s$ is written via the zeroth slice
+map. Using the motivic Freudenthal theorem of Asok--Bachmann--Hopkins
+\cite{ABH} to show that $[f_s\mathrm{KGL},\Sigma^{4s,2s}\mathrm H\Z]$
+embeds into $\widetilde H^{4s,2s}(X_s;\Z)$ with torsion-free cokernel
+(Proposition~\ref{lem:general-counit}), we obtain a stable map
+$b\colon\mathrm{kgl}\to\Sigma^{2s,s}\mathrm H\Z$ such that
+$2\Sigma^{2q,q}b$ represents $c_n|_{X_q}$
+(Proposition~\ref{prop:stable}). Over $E=F(i)$, Kahn's decomposition
+evaluates $(\Sigma^{2q,q}b)_*$ on $r_m(x|_E)$ as $\pm(N/2)z$ for a
+$\operatorname{Gal}(E/F)$-invariant class $z\in\KM_n(E)/m$
+(Proposition~\ref{lem:topcoordinate}). When $i\notin F$, applying
+$N_{E/F}$ gives $\psi_n(x)\equiv\pm(N/2)N_{E/F}(z)\pmod m$; Galois
+invariance places any lift of $N_{E/F}(z)$ in
+$2\KM_n(F)+\{-1\}\KM_{n-1}(F)$, and since $2\{-1\}=0$ and $4\mid N$ for
+$n\ge 5$, this gives $2^{v_2(N)}\mid\psi_n(x)$
+(Theorem~\ref{thm:descent}).
+\end{enumerate}
+
+\paragraph*{Notation.}
+\leavevmode\pdfbookmark[2]{Notation}{intro-notation}%
+Let $F$ be a field, $M$ an abelian group, and $m\ge1$ an integer.
+For the maps $c_{j,k}$ and $g_{n,m}$ we assume that $m$ is invertible in $F$.
+The notation $X_j$ for the connective covers follows \cite[Examples~4.4.2--4.4.3]{ABH}.
+
+\medskip
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{0pt}
+\setlength{\cmidrulewidth}{0.3pt}
+\noindent
+\begin{tabularx}{\linewidth}{@{}
+  >{\small\scshape\raggedright\arraybackslash}p{.185\linewidth}
+  @{\hspace{.7em}}l@{\hspace{1.8em}}
+  >{\raggedright\arraybackslash}X@{}}
+Coefficients
+  & $M/m,\;M[m]$ & The quotient $M/mM$ and the subgroup $\ker(m\colon M\to M)$. \\
+  & $K_n(F;\Z/m)$ & Quillen $K$-theory with coefficients in $\Z/m$. \\
+  & $r_m$ & Reduction $\KQ_n(F)\longrightarrow K_n(F;\Z/m)$. \\
+\cmidrule{2-3}
+Cohomology
+  & $H^{u,v}(X;R)$ & Motivic cohomology with coefficients in $R$, in degree $u$ and weight $v$. \\
+  & $\mathrm H R$ & The motivic Eilenberg--MacLane spectrum for $R$. \\
+  & $c_{j,k}$ & Soul\'e's \'etale Chern class
+    \newline $K_{2j-k}(F;\Z/m)\longrightarrow H^k(F,\mu_m^{\otimes j})$. \\
+  & $g_{n,m}$ & The norm-residue isomorphism
+    \newline $\KM_n(F)/m\xrightarrow{\sim} H^n(F,\mu_m^{\otimes n})$. \\
+\cmidrule{2-3}
+Motivic spaces
+  & $S^{p,q}$ & The motivic sphere $\sph^{p-q}\wedge\Gm^{\wedge q}$. \\
+  & $P^n(m)$ & The simplicial Moore space $\sph^{n-1}\cup_m e^n$ of dimension $n$. \\
+\cmidrule{2-3}
+Effective tower
+  & $f_j\mathrm{KGL},\;\mathrm{kgl}$ & The $j$th effective cover of $\mathrm{KGL}$, with $\mathrm{kgl}=f_0\mathrm{KGL}$. \\
+  & $X_j$ & The zeroth space $\Omega^\infty f_j\mathrm{KGL}=
+    \mathrm{BGL}\langle 2j,j\rangle$.
+\end{tabularx}
+\endgroup
+\par\medskip
+
+We follow Kahn's notation $K_n(F;\Z/m)$ for finite-coefficient Quillen
+$K$-theory and Soul\'e's indexing for \'etale Chern classes $c_{j,k}$,
+where $k$ is the cohomological degree (note that \cite{Navarro} instead
+indexes motivic Chern classes by $K$-theory degree $2j-k$). Over any
+field $F$, we identify $H^{n,n}(F;\Z)$ with $\KM_n(F)$ via the canonical
+ring isomorphism sending $u\in F^\times$ to its class in $H^{1,1}(F;\Z)$
+\cite[Lemma~4.6 and Theorem~4.9]{NS,Totaro}. When $m$ is invertible in
+$F$ and $v\ge 0$, motivic-to-\'etale comparison and
+Beilinson--Lichtenbaum vanishing give
+\[
+ H^{u,v}(F;\Z/m)\cong
+ \begin{cases}
+ H^u(F,\mu_m^{\otimes v}), & u\le v,\\
+ 0, & u>v,
+ \end{cases}
+\]
+which in bidegree $(n,n)$ coincides with the norm-residue isomorphism
+$g_{n,m}\colon\KM_n(F)/m\xrightarrow{\sim} H^n(F,\mu_m^{\otimes n})$
+\cite{GeisserLevineEt,BK}.
+
+\section{\'Etale Chern classes and finite coefficients}\label{sec:transfer}
+Throughout this section $m\ge 2$ is an integer invertible in $F$. We
+begin by relating Suslin's homomorphism $\psi_n$ and Soul\'e's \'etale
+Chern class $c_{n,n}$ to the universal integral motivic Chern class
+$c_n\in\widetilde H^{2n,n}(\mathrm{BGL};\Z)$.
+
+\subsection{Spheres and Moore spaces}
+
+\begin{lemma}\label{lem:integral-evaluation}
+Let $F$ be an infinite field and $n\ge 3$. For every $x\in\KQ_n(F)$,
+\[
+ c_n/\operatorname{Hur}(x)=p_n\bigl(\operatorname{Hur}(x)\bigr)
+                         =(-1)^{n-1}\psi_n(x)
+ \qquad\text{in }\KM_n(F),
+\]
+where $c_n/\operatorname{Hur}(x)$ denotes the slant product of $c_n$ with
+the Hurewicz image of $x$ in $H_n(\GL(F),\Z)$, and equivalently the
+pullback of $c_n$ along a pointed map $\sph^n\to\Omega^\infty\mathrm{KGL}$
+representing $x$.
+\end{lemma}
+\begin{proof}
+By Suslin's homological stability theorem \cite[\S2.7 and Theorem~3.4]{Suslin},
+$H_n(\GL_n(F),\Z)\to H_n(\GL(F),\Z)$ is an isomorphism and sits in an
+exact sequence
+\[
+ H_n(\GL_{n-1}(F),\Z)
+ \longrightarrow H_n(\GL_n(F),\Z)
+ \xrightarrow{\ p_n\ }\KM_n(F)\longrightarrow 0,
+\]
+where $p_n$ sends the Pontryagin product of $n$ diagonal $\GL_1(F)$-loops
+to the corresponding Milnor symbol.
+
+Consider the natural morphism from the constant simplicial scheme
+$\mathrm B\GL(F)$ (whose $k$-simplices are the disjoint union
+$\coprod_{\GL(F)^k}\operatorname{Spec}F$) to the motivic classifying
+space $\mathrm{BGL}$. The restricted class $c_n$ gives a morphism
+$C_*(\mathrm B\GL(F))\to R\Gamma(F,\Z(n))[2n]$ in the derived category.
+Placing chains in nonpositive cohomological degrees and taking $H^{-n}$
+gives the slant-product homomorphism
+\[
+ \lambda_n\colon H_n(\GL_n(F),\Z)\cong H_n(\GL(F),\Z)
+ \longrightarrow H^{n,n}(F;\Z)=\KM_n(F),\qquad
+ z\longmapsto c_n/z.
+\]
+Moreover, Quillen's plus-construction map $\mathrm B\GL(F)\to\mathrm B\GL(F)^+$
+induces a quasi-isomorphism on integral (and mod-$m$) singular chains.
+Under the identification of $\Z\times\mathrm B\GL(F)^+$ with the
+simplicial sections of $\Omega^\infty\mathrm{KGL}$ over $F$
+\cite[\S4, Theorem~3.13]{MV}, evaluating $\lambda_n$ on
+$\operatorname{Hur}(x)$ for a pointed map $\sph^n\to\Omega^\infty\mathrm{KGL}$
+representing $x\in\KQ_n(F)$ gives the desuspension of the pullback of $c_n$ in
+$\widetilde H^{2n,n}(\sph^n;\Z)$.
+
+Because the universal rank-$(n-1)$ bundle on $\mathrm B\GL_{n-1}$ has
+vanishing $n$th Chern class, $\lambda_n$ vanishes on the image of
+$H_n(\GL_{n-1}(F),\Z)$ and therefore factors through a unique
+homomorphism $\overline{\lambda}_n\colon\KM_n(F)\to\KM_n(F)$ with
+$\lambda_n=\overline{\lambda}_n\circ p_n$:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+H_n(\GL_n(F),\Z)
+\arrow[r,two heads,"p_n"]
+\arrow[dr,"\lambda_n"']
+&
+\KM_n(F)
+\arrow[d,"\overline{\lambda}_n"]
+\\
+&
+\KM_n(F).
+\end{tikzcd}
+\]
+To check that $\overline{\lambda}_n=\operatorname{id}$, fix a symbol
+$\{v_1,\dots,v_n\}\in\KM_n(F)$ and consider the diagonal representation
+\[
+ \rho\colon\Z^n\longrightarrow\GL_n(F),\qquad
+ (a_1,\dots,a_n)\longmapsto\operatorname{diag}(v_1^{a_1},\dots,v_n^{a_n}).
+\]
+On the simplicial $n$-torus $\mathbb T=(\mathrm B\Z)^n\simeq(\sph^1)^n$,
+the induced map $B\rho\colon\mathbb T\to\mathrm B\GL_n(F)$ satisfies
+$p_n\bigl((B\rho)_*[\mathbb T]\bigr)=\{v_1,\dots,v_n\}$ by the
+block-sum characterization of $p_n$
+\cite[Theorem~3.25 and Remark~3.27]{NS}. On the other hand, $\rho$ is the
+direct sum of the $n$ rank-one representations
+$\rho_i\colon(a_1,\dots,a_n)\mapsto v_i^{a_i}$. The associated line bundle $L_i$ is a pullback from the
+$i$th circle factor $\sph^1$, so $(B\rho)^*\mathcal E_n=L_1\oplus\cdots\oplus L_n$,
+where $\mathcal E_n$ is the universal rank-$n$ bundle and $L_i$ has first
+Chern class corresponding to $v_i$ under
+$\widetilde H^{2,1}(\sph^1;\Z)\xrightarrow{\sim} H^{1,1}(F;\Z)=F^\times$.
+By the Whitney sum formula,
+$(B\rho)^*c_n=c_1(L_1)\cup\cdots\cup c_1(L_n)$, and slanting with
+$[\mathbb T]$ (using the same ordered product of circles) yields
+\[
+ \overline{\lambda}_n(\{v_1,\dots,v_n\})
+ =\lambda_n\bigl((B\rho)_*[\mathbb T]\bigr)
+ =(B\rho)^*c_n/[\mathbb T]
+ =\{v_1,\dots,v_n\}.
+\]
+Since Milnor symbols generate $\KM_n(F)$, we obtain $\lambda_n=p_n$,
+whence $c_n/\operatorname{Hur}(x)=p_n(\operatorname{Hur}(x))=(-1)^{n-1}\psi_n(x)$;
+compare \cite[Chapter~V, Exercise~11.8]{Kbook} and
+\cite[Appendix~1]{KahnDuke}.
+\end{proof}
+
+\begin{lemma}\label{lem:bott-chern}
+Let $V$ be a virtual bundle and $1\le t\le n$. For line bundles
+$L_1,\dots,L_t$ with $h_i=c_1(L_i)$ satisfying $h_i^2=0$, the $r$th
+power-sum (Newton) polynomials $s_r(V)$ in the Chern roots of $V$ satisfy
+\begin{equation}\label{eq:bottroots}
+ c_n\bigl((L_1-1)\cdots(L_t-1)V\bigr)
+   =(-1)^{n-1}h_1\cdots h_t\frac{(n-1)!}{(n-t)!}\,s_{n-t}(V),
+ \qquad s_0(V)=\operatorname{rank}(V).
+\end{equation}
+In particular, taking $L_i=\mathcal O(1)$ on the $i$th factor of
+$(\mathbb P^1)^t$, the projective bundle formula identifies
+$(-1)^{n-1}\frac{(n-1)!}{(n-t)!}s_{n-t}(V)$ with the $S^{2t,t}$-desuspension
+of $c_n$ on the $t$-fold Bott product.
+\end{lemma}
+\begin{proof}
+By the splitting principle, pass to a scheme on which $V$ splits formally
+into line bundles with Chern roots $x_i$ and signs $\epsilon_i\in\{\pm 1\}$.
+For a single line bundle $L$ with $h=c_1(L)$ and $h^2=0$, the virtual
+bundle $(L-1)V=[L\otimes V]-[V]$ has total Chern class
+\[
+ c_z\bigl((L-1)V\bigr)
+   =\prod_i\left(\frac{1+(x_i+h)z}{1+x_i z}\right)^{\epsilon_i}
+   =1+hz\sum_i\frac{\epsilon_i}{1+x_i z}
+\]
+and power sums $s_r\bigl((L-1)V\bigr)=\sum_i\epsilon_i\bigl((x_i+h)^r-x_i^r\bigr)$.
+Expanding in $z$ gives, for every $r\ge 1$,
+\[
+ c_r\bigl((L-1)V\bigr)=(-1)^{r-1}h s_{r-1}(V),\qquad
+ s_r\bigl((L-1)V\bigr)=r h s_{r-1}(V).
+\]
+Applying the first identity once and the second $t-1$ times (noting that
+each $h_i$ has even cohomological degree $2$) gives \eqref{eq:bottroots}
+on universal bundles, and hence on arbitrary pullbacks.
+\end{proof}
+
+\begin{proposition}\label{prop:units}
+Let $F$ be an infinite field and $n\ge 3$. For all $u_1,\dots,u_n\in F^\times$,
+\[
+ \psi_n([u_1]\cdots[u_n])=(n-1)!\{u_1,\dots,u_n\}.
+\]
+\end{proposition}
+\begin{proof}
+Each unit $u_i\in F^\times=\KQ_1(F)$ is represented on $\sph^1=\mathrm B\Z$
+by the rank-zero virtual bundle $[L_i]-[\mathcal O]$, where $L_i$ is the
+line bundle attached to the character $1\mapsto u_i$ and has first Chern
+class $h_i\in\widetilde H^{2,1}(\sph^1;\Z)\cong F^\times$ corresponding
+to $u_i$. By Loday's construction of products in Quillen $K$-theory via
+exterior tensor products, $[u_1]\cdots[u_n]\in\KQ_n(F)$ is represented
+on $\sph^n=(\sph^1)^{\wedge n}$ by a virtual bundle whose pullback along
+the quotient projection $\pi\colon(\sph^1)^n\to\sph^n$ is the external
+product $(L_1-1)\boxtimes\cdots\boxtimes(L_n-1)$. Because the reduced
+diagonal of $\sph^1$ is simplicially nullhomotopic, $h_i^2=0$ in
+$\widetilde H^{4,2}((\sph^1)^n;\Z)$.
+
+Applying Lemma~\ref{lem:bott-chern} with $t=n$ and $V=[\mathcal O]$ gives
+\[
+ c_n\bigl((L_1-1)\boxtimes\cdots\boxtimes(L_n-1)\bigr)
+ =(-1)^{n-1}(n-1)!\,h_1\cup\cdots\cup h_n.
+\]
+Since $\pi_*\colon H_n((\sph^1)^n,\Z)\to H_n(\sph^n,\Z)$ sends the
+fundamental class of $(\sph^1)^n$ to that of $\sph^n$, pairing with the
+fundamental class gives $(-1)^{n-1}(n-1)!\{u_1,\dots,u_n\}$, and
+multiplying by $(-1)^{n-1}$ as in Lemma~\ref{lem:integral-evaluation}
+yields $\psi_n([u_1]\cdots[u_n])=(n-1)!\{u_1,\dots,u_n\}$.
+\end{proof}
+
+We now pass to finite coefficients via the simplicial Moore space
+$P^n(m)=\sph^{n-1}\cup_m e^n$.
+
+\begin{lemma}\label{lem:moore-duality}
+Let $n\ge 3$, and let $q\colon P^n(m)\to\sph^n$ collapse the bottom cell.
+Then $q^*$ induces an isomorphism
+\begin{equation}\label{eq:moore}
+ q^*\colon\KM_n(F)/m\cong\widetilde H^{2n,n}(\sph^n;\Z)/m
+ \xrightarrow{\ \sim\ }\widetilde H^{2n,n}(P^n(m);\Z),
+\end{equation}
+and Spanier--Whitehead duality identifies $[P^n(m),\Omega^\infty V]_*$
+with $\pi_{n,0}(V/m)(F)$ for every motivic spectrum $V$, in such a way
+that precomposition with $q$ corresponds to reduction modulo $m$.
+\end{lemma}
+\begin{proof}
+In the cofiber sequence
+$\sph^{n-1}\xrightarrow{m}\sph^{n-1}\xrightarrow{i} P^n(m)\xrightarrow{q}\sph^n$,
+the group $\widetilde H^{2n,n}(\sph^{n-1};\Z)\cong H^{n+1,n}(F;\Z)$
+vanishes since $n+1>n$, giving the isomorphism
+\eqref{eq:moore}. Let $\mathbbm 1/m=\operatorname{cofib}(\mathbbm 1\xrightarrow{m}\mathbbm 1)$.
+Spanier--Whitehead duality $D(\mathbbm 1/m)\simeq\Sigma^{-1,0}\mathbbm 1/m$
+gives, for every motivic spectrum $V$,
+\[
+ [P^n(m),\Omega^\infty V]_*
+ \cong[\Sigma^\infty P^n(m),V]
+ \cong\bigl[\mathbbm 1,D(\Sigma^\infty P^n(m))\wedge V\bigr]
+ \cong[\mathbbm 1,\Sigma^{-n,0}V/m]
+ =\pi_{n,0}(V/m)(F),
+\]
+recovering $K_n(F;\Z/m)$ when $V=\mathrm{KGL}$
+\cite[\S4, Theorem~3.13]{MV}. Fix a Spanier--Whitehead duality for the
+classical two-cell Moore spectrum compatible with its cofiber sequence,
+and use its motivic image and suspensions throughout; the dual of $q$ is
+then $\mathbbm 1\to\mathbbm 1/m$, so precomposing with $q$ induces mod-$m$
+reduction. When $m$ is even, there are two such compatible dualities
+\cite[Appendix~A.2--A.4]{Kahn}, differing by precomposition with
+$\mathrm{id}+\alpha$, where $\alpha$ stabilizes the composite
+$P^n(m)\xrightarrow{q}\sph^n\xrightarrow{\eta_{\mathrm{top}}}\sph^{n-1}\xrightarrow{i}P^n(m)$.
+Since $q\circ i=0$ and $\alpha$ factors through $\sph^{n-1}$, we have
+$q\circ\alpha=0$ and $\alpha_*=0$ on $H_n(P^n(m);\Z/m)$; hence
+$\mathrm{id}+\alpha$ acts as the identity on both \eqref{eq:moore} and
+the mod-$m$ fundamental class of $P^n(m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:moore-evaluation}
+Let $n\ge 3$, and let $f\colon P^n(m)\to\Omega^\infty\mathrm{KGL}$
+represent $y\in K_n(F;\Z/m)$. If $f^*c_n=q^*\xi$ under \eqref{eq:moore}
+for $\xi\in\KM_n(F)/m$, then $g_{n,m}(\xi)=c_{n,n}(y)$.
+\end{lemma}
+\begin{proof}
+Orient the mod-$m$ fundamental class
+$[P^n(m)]_m$ so that $q_*[P^n(m)]_m$ is the fundamental class
+of $\sph^n$ modulo $m$. Under the \'etale cycle class map
+\[
+ \operatorname{cl}_{\et}\colon H^{2j,j}(\mathrm{BGL};\Z)
+ \longrightarrow H_{\et}^{2j}(\mathrm{BGL},\mu_m^{\otimes j}),
+\]
+the universal motivic Chern class $c_j$ maps to the universal \'etale
+Chern class: this holds for $j=1$ on line bundles and extends to all $j$
+by the splitting principle and Whitney sum formula.
+
+We take the pullback to the constant simplicial scheme $\mathrm B\GL(F)$
+as in Lemma~\ref{lem:integral-evaluation} and use the mod-$m$ homology
+isomorphism $\mathrm B\GL(F)\to\mathrm B\GL(F)^+$ \cite[\S2]{Pushin}.
+Slanting $\operatorname{cl}_{\et}(f^*c_n)=\operatorname{cl}_{\et}(q^*\xi)$
+with $[P^n(m)]_m$ yields $g_{n,m}(\xi)$ on the right-hand side, while on
+the left-hand side it evaluates the universal \'etale class $c_n$ on the
+mod-$m$ Hurewicz class $f_*[P^n(m)]_m\in H_n(\GL(F);\Z/m)$, which by
+definition is Soul\'e's \'etale Chern class $c_{n,n}(y)$
+\cite[\S2]{WeibelC,Kahn}.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $F$ be an infinite field and $n\ge 3$. For every $x\in\KQ_n(F)$,
+\[
+ c_{n,n}(r_m x)=(-1)^{n-1}g_{n,m}\bigl(\psi_n(x)\bmod m\bigr),
+\]
+so the diagram
+\[
+\begin{tikzcd}[column sep=large]
+\KQ_n(F)
+  \arrow[r, "\psi_n"]
+  \arrow[d, "r_m"']
+&
+\KM_n(F)
+  \arrow[d, "g_{n,m}\circ(\mathrm{mod}\,m)"]
+\\
+K_n(F;\Z/m)
+  \arrow[r, "(-1)^{n-1}c_{n,n}"']
+&
+H^n(F,\mu_m^{\otimes n})
+\end{tikzcd}
+\]
+commutes.
+\end{lemma}
+\begin{proof}
+If $h\colon\sph^n\to\Omega^\infty\mathrm{KGL}$ represents $x$, then
+$h\circ q\colon P^n(m)\to\Omega^\infty\mathrm{KGL}$ represents $r_m x$ by
+Lemma~\ref{lem:moore-duality}, and $(h\circ q)^*c_n=q^*((-1)^{n-1}\psi_n(x)\bmod m)$
+by Lemma~\ref{lem:integral-evaluation}. Applying
+Lemma~\ref{lem:moore-evaluation} gives the result. (Compare also Kahn's
+homological description in \cite[Appendix~1, Proposition and
+Lemma~A1.1]{KahnDuke}.)
+\end{proof}
+
+\begin{remark}\label{rem:real-hopf}
+When $-1\in\chi_2(G_F)$, the image of $c_{n,n}$ on the full
+finite-coefficient group $K_n(F;\Z/m)$ need not be divisible by
+$(n-1)!$. The coefficient sequence
+\[
+ 0\longrightarrow \KQ_n(F)/m\xrightarrow{r_m} K_n(F;\Z/m)
+ \xrightarrow{\partial}\KQ_{n-1}(F)[m]\longrightarrow 0
+\]
+identifies $\im(r_m)$ with $\ker\partial$.
+For example, take $F=\mathbb R$, $n=4$ or $8$, and $4\mid m$.
+By Suslin's comparison theorem,
+$K_n(\mathbb R;\Z/m)\cong\pi_n(\mathrm{BO};\Z/m)\cong\Z/m$; since
+$\KQ_n(\mathbb R)$ is uniquely divisible, the Bockstein maps this cyclic
+group isomorphically onto $\KQ_{n-1}(\mathbb R)[m]$
+\cite[Chapter~VI, Theorem~3.1]{Kbook}. Let $V$ be the quaternionic
+($n=4$) or octonionic ($n=8$) Hopf bundle on $S^n$, whose sphere bundle
+is $S^{2n-1}$, so $\langle w_n(V),[S^n]\rangle=1$ by the mod-$2$ Gysin
+sequence. Under Scheiderer's comparison between mod-$2$ \'etale and
+$\operatorname{Gal}(\mathbb C/\mathbb R)$-equivariant cohomology
+\cite[Corollary~15.3.1]{Scheiderer}, the mod-$2$ \'etale Chern class
+corresponds on $S^n$ to the equivariant Chern class of $V_{\mathbb C}$,
+which equals $w_n(V)\rho^n$ by \cite[Proposition~5.2]{PitschScherer}
+(where $\rho\in H^1(\mathbb R,\mathbb F_2)$ is the Kummer class of $-1$
+and $\operatorname{Sq}^j w_n(V)=0$ for $j>0$ by dimension). The pullback
+of $V$ along $P^n(m)\to S^n$ thus corresponds under Suslin's isomorphism
+to a class in $K_n(\mathbb R;\Z/m)$ whose $c_{n,n}$ maps to $\rho^n\ne 0$ under
+$H^n(\mathbb R,\mu_m^{\otimes n})\xrightarrow{\sim} H^n(\mathbb R,\mathbb F_2)\cong\Z/2$,
+which is not divisible by $2$ (let alone by $(n-1)!$).
+\end{remark}
+
+\subsection{Residues and transfer}
+For general elements of $K_n(L;\Z/m)$, Riemann--Roch gives compatibility
+of $n\,c_{n,n}$ with finite separable transfer. On products with a unit
+class $[u]\in\KQ_1(L)$, homotopy invariance and residues on $\A^1$ reduce
+transfer compatibility to degree $n-1$, where Riemann--Roch without
+denominators applies to $(n-1)c_{n-1,n-1}$, so $c_{n,n}$ itself commutes
+with transfer.
+
+Fix a finite separable field extension $L/F$ (with $\pi\colon\A^1_L\to\A^1_F$
+the induced finite \'etale projection), an integer $n\ge 3$, an element
+$u\in L^\times\setminus\{1\}$, and a class $z\in K_{n-1}(L;\Z/m)$. Over
+the rational function field $L(t)$, set $v(t)=1-t+tu$ and
+$y=[v(t)]z\in K_n(L(t);\Z/m)$ (using the same symbol for the pullback of $z$ from $L$), and let
+\[
+ \Delta=c_{n,n}\bigl(\operatorname{Tr}_{L(t)/F(t)}(y)\bigr)
+        -\cor_{L(t)/F(t)}\bigl(c_{n,n}(y)\bigr)
+ \quad\text{in }H^n(F(t),\mu_m^{\otimes n}).
+\]
+
+\begin{lemma}\label{lem:residue-support}
+Let $w\in\A^1_L$ be the unique closed point defined by $v(t)=0$. At every
+closed point $w'\in\A^1_L$ with $w'\ne w$, both $\partial^K_{w'}(y)$ and
+$\partial^H_{w'}(c_{n,n}(y))$ vanish; consequently, in the residue
+formulas for $\operatorname{Tr}_{L(t)/F(t)}(y)$ and
+$\cor_{L(t)/F(t)}(c_{n,n}(y))$ over any closed point $v\in\A^1_F$, only
+the term at $w$ can be nonzero.
+\end{lemma}
+\begin{proof}
+Since $z$ comes from $L$, it extends to $K_{n-1}(L[t];\Z/m)$. For every
+closed point $w'\ne w$ of $\A^1_L$, the linear polynomial
+$v(t)=1-t+tu$ is a unit in the local ring $\mathcal O_{\A^1_L,w'}$, so
+$y$ lies in the image of $K_n(\mathcal O_{\A^1_L,w'};\Z/m)\to K_n(L(t);\Z/m)$.
+By exactness of the localization sequence
+\[
+ K_n(\mathcal O_{\A^1_L,w'};\Z/m)
+ \longrightarrow K_n(L(t);\Z/m)
+ \xrightarrow{\partial^K_{w'}} K_{n-1}(\kappa(w');\Z/m),
+\]
+we have $\partial^K_{w'}(y)=0$ for every $w'\ne w$, and by naturality of
+$c_{n,n}$ we likewise have $\partial^H_{w'}(c_{n,n}(y))=0$. For any
+closed point $v\in\A^1_F$, compatibility of localization sequences with
+finite \'etale transfer and Galois corestriction gives commutative
+diagrams
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+K_n(L(t);\Z/m)
+  \arrow[r,"\operatorname{Tr}_{L(t)/F(t)}"]
+  \arrow[d,"\bigoplus_{w'\mid v}\partial^K_{w'}"']
+&
+K_n(F(t);\Z/m)
+  \arrow[d,"\partial^K_v"]
+\\
+\displaystyle\bigoplus_{w'\mid v}
+K_{n-1}(\kappa(w');\Z/m)
+  \arrow[r,"\sum_{w'\mid v}\operatorname{Tr}_{\kappa(w')/\kappa(v)}"']
+&
+K_{n-1}(\kappa(v);\Z/m)
+\end{tikzcd}
+\]
+and
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+H^n(L(t),\mu_m^{\otimes n})
+  \arrow[r,"\cor_{L(t)/F(t)}"]
+  \arrow[d,"\bigoplus_{w'\mid v}\partial^H_{w'}"']
+&
+H^n(F(t),\mu_m^{\otimes n})
+  \arrow[d,"\partial^H_v"]
+\\
+\displaystyle\bigoplus_{w'\mid v}
+H^{n-1}(\kappa(w'),\mu_m^{\otimes(n-1)})
+  \arrow[r,"\sum_{w'\mid v}\cor_{\kappa(w')/\kappa(v)}"']
+&
+H^{n-1}(\kappa(v),\mu_m^{\otimes(n-1)}),
+\end{tikzcd}
+\]
+from which the final claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer-residues}
+Suppose that $m$ is odd or divisible by $4$. Then $\partial^H_v(\Delta)=0$
+at every closed point $v\in\A^1_F$.
+\end{lemma}
+\begin{proof}
+By compatibility of \'etale Chern classes with residues
+(\cite[pp.~271, 274]{Soule} for odd $m$ and
+\cite[Proposition~4.2]{WeibelC} for $4\mid m$), every closed point
+$v\in\A^1_F$ (and similarly $w'\in\A^1_L$) gives a commutative square
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+K_n(F(t);\Z/m)
+  \arrow[r,"c_{n,n}"]
+  \arrow[d,"\partial^K_v"']
+&
+H^n(F(t),\mu_m^{\otimes n})
+  \arrow[d,"\partial^H_v"]
+\\
+K_{n-1}(\kappa(v);\Z/m)
+  \arrow[r,"(1-n)c_{n-1,n-1}"']
+&
+H^{n-1}(\kappa(v),\mu_m^{\otimes(n-1)}).
+\end{tikzcd}
+\]
+Combining this with Lemma~\ref{lem:residue-support}, we see that
+$\partial^H_v(\Delta)=0$ whenever $v\ne\pi(w)$, while at $v=\pi(w)$ only
+the single point $w$ above $v$ contributes:
+\[
+ \partial^H_v(\Delta)
+ =(1-n)\Bigl(
+   c_{n-1,n-1}\bigl(\operatorname{Tr}_{\kappa(w)/\kappa(v)}(\partial^K_w y)\bigr)
+   -\cor_{\kappa(w)/\kappa(v)}\bigl(c_{n-1,n-1}(\partial^K_w y)\bigr)
+ \Bigr).
+\]
+Because $\pi$ is finite \'etale, $\kappa(w)/\kappa(v)$ is a finite
+separable field extension. By Riemann--Roch without denominators for
+finite separable extensions (\cite[\S III]{Soule} for odd
+$m$ and \cite[Proposition~4.4]{WeibelC} for $4\mid m$, including when
+$n-1=2$), the scaled class $(n-1)c_{n-1,n-1}$ commutes with transfer:
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+K_{n-1}(\kappa(w);\Z/m)
+  \arrow[r,"\operatorname{Tr}_{\kappa(w)/\kappa(v)}"]
+  \arrow[d,"(n-1)c_{n-1,n-1}"']
+&
+K_{n-1}(\kappa(v);\Z/m)
+  \arrow[d,"(n-1)c_{n-1,n-1}"]
+\\
+H^{n-1}(\kappa(w),\mu_m^{\otimes(n-1)})
+  \arrow[r,"\cor_{\kappa(w)/\kappa(v)}"']
+&
+H^{n-1}(\kappa(v),\mu_m^{\otimes(n-1)}).
+\end{tikzcd}
+\]
+Hence $\partial^H_{\pi(w)}(\Delta)=0$ as well.
+\end{proof}
+
+\begin{proposition}\label{lem:transfer}
+Suppose that $m$ is odd or divisible by $4$. Let $L/F$ be a finite
+separable field extension, $n\ge 3$, $u\in L^\times$, and
+$z\in K_{n-1}(L;\Z/m)$, where $[u]\in\KQ_1(L)$ acts via the module
+structure of $K_*(L;\Z/m)$ over $\KQ_*(L)$. Then
+\[
+ c_{n,n}\bigl(\operatorname{Tr}_{L/F}([u]z)\bigr)
+           =\cor_{L/F}\bigl(c_{n,n}([u]z)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+If $u=1$, then $[u]=0$ in $\KQ_1(L)$ and both sides are zero, so assume
+$u\ne 1$ and form $\Delta\in H^n(F(t),\mu_m^{\otimes n})$ as above. By
+Lemma~\ref{lem:transfer-residues} and the Faddeev--Bloch--Ogus residue
+sequence on $\A^1_F$ \cite[Proposition~4.1(a)]{WeibelC},
+\[
+ 0\longrightarrow H^n(F,\mu_m^{\otimes n})
+ \xrightarrow{\res_{F(t)/F}} H^n(F(t),\mu_m^{\otimes n})
+ \xrightarrow{\bigoplus_v\partial^H_v}
+ \bigoplus_{v\in(\A^1_F)^{(1)}} H^{n-1}(\kappa(v),\mu_m^{\otimes(n-1)})
+ \longrightarrow 0,
+\]
+there is a unique constant class $\delta\in H^n(F,\mu_m^{\otimes n})$
+such that $\Delta=\res_{F(t)/F}(\delta)$.
+
+To evaluate $\delta$, specialize at $a\in\{0,1\}$. Let $A_a$ be the
+henselization of $F[t]_{(t-a)}$, with fraction field $K_a$, and set
+$B_a=L\otimes_F A_a$; then $B_a/A_a$ is finite \'etale with closed fiber
+$L/F$. Since $v(0)=1$ and $v(1)=u$ lie in $L^\times$, $v(t)$ is a unit in
+$B_a$, so $y$ comes from $y_a=[v(t)]z\in K_n(B_a;\Z/m)$. Let
+$\Delta_a=c_{n,n}(\operatorname{Tr}_{B_a/A_a}(y_a))-\cor_{B_a/A_a}(c_{n,n}(y_a))$
+in $H^n_{\et}(A_a,\mu_m^{\otimes n})$. Compatibility of transfers with
+base change shows that $\Delta_a$ and $\res_{A_a/F}(\delta)$ have the
+same image in $H^n(K_a,\mu_m^{\otimes n})$. Because
+$H^n_{\et}(A_a,\mu_m^{\otimes n})\to H^n(K_a,\mu_m^{\otimes n})$ is
+injective \cite[Proposition~4.1(b)]{WeibelC}, we have
+$\Delta_a=\res_{A_a/F}(\delta)$. Restricting further to the closed point
+$\operatorname{Spec}F\to\operatorname{Spec}A_a$ yields
+\[
+ \delta=c_{n,n}\bigl(\operatorname{Tr}_{L/F}([v(a)]z)\bigr)
+        -\cor_{L/F}\bigl(c_{n,n}([v(a)]z)\bigr).
+\]
+Setting $a=0$ gives $v(0)=1$ and hence $\delta=0$; setting $a=1$ gives
+$v(1)=u$ and proves the proposition.
+\end{proof}
+
+\subsection{The weight filtration and Kahn's decomposition}\label{sec:good}
+Fix a prime $\ell\ne\operatorname{char}F$ and let $m=\ell^r$. Following
+Kahn \cite[Introduction]{Kahn}, we say that $F$ is \emph{nonexceptional
+at two} if $-1$ does not lie in the image $\chi_2(G_F)\subseteq\Z_2^\times$
+of the $2$-adic cyclotomic character of $G_F=\operatorname{Gal}(F_{\mathrm{sep}}/F)$.
+
+We record first the multiplicative rule for $c_{n,n}$ under multiplication
+by unit classes from $\KQ_1$.
+
+\begin{lemma}\label{lem:unit-chern-product}
+Suppose $m$ is odd or divisible by $4$. For any field $M$ in which $m$ is
+invertible, any $y\in K_h(M;\Z/m)$ with $h\ge 2$, and any
+$u_1,\dots,u_d\in M^\times$,
+\[
+ c_{h+d,h+d}([u_1]\cdots[u_d]y)
+ =(-1)^d\frac{(h+d-1)!}{(h-1)!}(u_1)\cup\cdots\cup(u_d)\cup c_{h,h}(y).
+\]
+\end{lemma}
+\begin{proof}
+The only nonzero \'etale Chern class of $[u]\in\KQ_1(M)$ is
+$c_{1,1}([u])=(u)\in H^1(M,\mu_m)$. By the product formula for \'etale
+Chern classes (\cite[\S II.3]{Soule} for odd $m$, and
+\cite[(3.1) and Theorem~3.2(iv)]{WeibelC} over fields when $4\mid m$),
+$c_{h+1,h+1}([u]y)=-h(u)\cup c_{h,h}(y)$ in Soul\'e's conventions.
+Iterating $d$ times gives the formula.
+\end{proof}
+
+In the motivic spectral sequence with $\Z/m$-coefficients we use
+$E_2^{p,q}=H^{p-q,-q}(F;\Z/m)\Rightarrow K_{-p-q}(F;\Z/m)$
+\cite[\S\S13, 15]{FriedlanderSuslin} (see also \cite{Grayson}). The term of weight $w$ in total
+degree $n$ is
+\[
+ E_2^{w-n,-w}=H^{2w-n,w}(F;\Z/m)\cong H^{2w-n}(F,\mu_m^{\otimes w})
+ \qquad\bigl(\lceil n/2\rceil\le w\le n\bigr),
+\]
+all other weights vanishing because $2w-n<0$ for $w<\lceil n/2\rceil$ and
+$2w-n>w$ for $w>n$ \cite{BK}. Write $F^\bullet K_n(F;\Z/m)$ for the
+associated decreasing weight filtration. The module action of $\KQ_*(F)$
+on $K_*(F;\Z/m)$ respects the filtration \cite[\S15]{FriedlanderSuslin}
+(multiplying by $[u]\in\KQ_1(F)$ shifts filtration weight by $+1$ and
+acts on $E_2$ by cup product with $(u)\in H^1(F,\mu_m)$), and finite
+separable transfers preserve the filtration and induce corestriction on
+$E_2$ \cite[\S3, proof of Theorem~1(a)]{Kahn}. Since every finitely
+generated subfield $L_0\subseteq F$ is essentially smooth over its prime
+field, passing to the filtered colimit over such subfields $L_0$ extends
+the filtration and its compatibility with products and transfers to
+arbitrary (possibly imperfect) fields $F$.
+
+For each weight $w$ with $\lceil n/2\rceil\le w\le n$, set $a=n-w\ge 0$
+and $d=2w-n\ge 0$, so $2a+d=n$ and $w-d=a$. Let $E=F(\mu_m^{\otimes a})$
+be the fixed field of $\ker(G_F\to\operatorname{Aut}(\mu_m^{\otimes a}))$,
+and choose a generator $\xi_a\in H^0(E,\mu_m^{\otimes a})$ (with
+$\xi_0=1$ and $E=F$ when $a=0$).
+
+\begin{lemma}\label{lem:weight-symbols}
+Suppose either that $\ell$ is odd and $r\ge 1$, or that $\ell=2$ with
+$r\ge 2$ and $-1\bmod 2^r$ omitted from the image of $G_F$ on
+$\mu_{2^r}$ (which holds for all sufficiently large $r$ whenever $F$ is
+nonexceptional at two). Then $H^d(F,\mu_m^{\otimes w})$ is generated by
+the classes $\cor_{E/F}\bigl((u_1)\cup\cdots\cup(u_d)\cup\xi_a\bigr)$
+with $u_1,\dots,u_d\in E^\times$.
+\end{lemma}
+\begin{proof}
+For $a=0$ we have $E=F$, $w=d=n$, and the claim is the norm-residue
+isomorphism \cite{BK}. Assume $a\ge 1$ and consider Kahn's cyclotomic
+ascent isomorphism \cite[Theorem~1(2)]{KahnDuke}:
+\[
+ H^d(E,\mu_m^{\otimes w})_{\operatorname{Gal}(E/F)}
+     \xrightarrow{\ \cor_{E/F}\ } H^d(F,\mu_m^{\otimes w}).
+\]
+Here $A=\mu_m^{\otimes w}$ and $A(-d)=\mu_m^{\otimes a}$. Condition~(R)
+of \cite{KahnDuke} holds for all Tate twists, and surjectivity of the
+degree-$d$ Galois symbol over $E$ holds by \cite{BK}. No further
+condition is needed when $\ell$ is odd. When $\ell=2$ and $r\ge 2$,
+Kahn's hypothesis requires that $-1\bmod 2^r$ not belong to the image of
+$G_F$ acting on $\mu_{2^r}^{\otimes a}$: if $a$ is even, every square in
+$(\Z/2^r)^\times$ is $1\bmod 4\ne -1\bmod 2^r$; if $a$ is odd,
+$x\mapsto x^a$ is an automorphism of $(\Z/2^r)^\times$ fixing
+$-1\bmod 2^r$, so $-1\bmod 2^r$ does not lie in the image of $G_F$ on
+$\mu_{2^r}^{\otimes a}$ either. (When $F$ is nonexceptional at two, since
+$\chi_2(G_F)\subseteq\Z_2^\times$ is closed,
+$-1\bmod 2^r\notin\chi_2(G_F)\bmod 2^r$ for all sufficiently large $r$.)
+Cup product with $\xi_a$ identifies $H^d(E,\mu_m^{\otimes d})$ with
+$H^d(E,\mu_m^{\otimes w})$, and the norm-residue isomorphism over $E$
+gives the Kummer generators.
+\end{proof}
+
+\begin{lemma}\label{lem:small-bott-lift}
+Under the hypotheses of Lemma~\ref{lem:weight-symbols}, suppose $a\ge 1$.
+There exist subfields $k_0\subseteq F$ and $k\subseteq E$ with
+$\operatorname{cd}_\ell(k_0),\operatorname{cd}_\ell(k)\le 2$ and
+$F\otimes_{k_0}k\cong E$, together with a lift
+$B_a^\circ\in F^a K_{2a}(k;\Z/m)$ of $\xi_a\in H^0(k,\mu_m^{\otimes a})$
+satisfying $c_{2a,2a}(B_a^\circ)=0$.
+\end{lemma}
+\begin{proof}
+Let $F_0$ be the prime subfield of $F$, and set
+$P=F_0(\mu_m)\subseteq F_{\mathrm{sep}}$ and $k_0=F\cap P$. Since
+$P/F_0$ is finite abelian, $P$ is Galois over $k_0$ with
+$\operatorname{Gal}(FP/F)\xrightarrow{\sim}\operatorname{Gal}(P/k_0)$.
+Let $k=E\cap P$. Linear disjointness gives $F\otimes_{k_0}k\cong E$, and
+$\operatorname{Gal}(P/k)$ acts trivially on $\mu_m^{\otimes a}$, so
+$\xi_a\in H^0(k,\mu_m^{\otimes a})$. When $\operatorname{char}F>0$,
+$k_0$ and $k$ are finite fields ($\operatorname{cd}_\ell\le 1$). When
+$\operatorname{char}F=0$, $k_0$ and $k$ are number fields; if $\ell=2$,
+neither $k_0$ nor $k$ admits a real embedding (extending any
+$k_0\hookrightarrow\mathbb R$ to $P\hookrightarrow\mathbb C$ would yield
+complex conjugation in $\operatorname{Gal}(P/k_0)$, acting as $-1\bmod m$
+on $\mu_m$), so
+$\operatorname{cd}_\ell(k_0),\operatorname{cd}_\ell(k)\le 2$ in all cases
+\cite[Chapter~VI, \S8]{Kbook}.
+
+In the motivic spectral sequence
+$E_2^{p,q}=H^{p-q,-q}(k;\Z/m)\Rightarrow K_{-p-q}(k;\Z/m)$, we have
+$E_2^{p,q}=0$ for $p-q<0$, giving the edge homomorphism
+$K_{2a}(k;\Z/m)=F^a K_{2a}(k;\Z/m)\to E_2^{-a,-a}=H^0(k,\mu_m^{\otimes a})$.
+For every $s\ge 2$, the target of
+$d_s\colon E_s^{-a,-a}\to E_s^{-a+s,-a-s+1}$ is a subquotient of
+$H^{2s-1,a+s-1}(k;\Z/m)=0$ (vanishing for $2s-1>a+s-1$, and equal to
+$H^{2s-1}(k,\mu_m^{\otimes(a+s-1)})=0$ for $2s-1\le a+s-1$ since
+$2s-1\ge 3>\operatorname{cd}_\ell(k)$). Thus
+$E_\infty^{-a,-a}=E_2^{-a,-a}$, so $\xi_a$ lifts to
+$B_a^\circ\in F^a K_{2a}(k;\Z/m)=K_{2a}(k;\Z/m)$. If $a\ge 2$, any lift
+$B_a^\circ$ has $c_{2a,2a}(B_a^\circ)=0$ because
+$H^{2a}(k,\mu_m^{\otimes 2a})=0$ ($2a\ge 4>\operatorname{cd}_\ell(k)$).
+If $a=1$, then $\mu_m\subseteq k^\times$; over $\overline k$, both the
+edge map $K_2(\overline k;\Z/m)\to H^0(\overline k,\mu_m)$ and the
+Bockstein $K_2(\overline k;\Z/m)\to K_1(\overline k)[m]=\mu_m(\overline k)$
+are isomorphisms (since $H^{2,2}(\overline k;\Z/m)=0$ and
+$\KQ_2(\overline k)/m=0$). Because the Bott elements attached to
+primitive $m$th roots of unity in $k^\times$ map under the Bockstein to
+those roots \cite[Definition~2.7.2]{WeibelC} and arise from
+one-dimensional representations $\Z/m\to\GL_1(k)$, we may choose a
+primitive root in $k^\times$ whose Bott element $B_1^\circ\in K_2(k;\Z/m)$
+has edge image $\xi_1$ and satisfies $c_{2,2}(B_1^\circ)=0$.
+\end{proof}
+
+\begin{proposition}\label{lem:generators}
+Suppose either that $\ell$ is odd and $r\ge 1$, or that $\ell=2$, $F$ is
+nonexceptional at two, and $r$ is sufficiently large. Fix $n\ge 3$ and
+let $m=\ell^r$. Then $K_n(F;\Z/m)$ is generated by mod-$m$ reductions
+$r_m([u_1]\cdots[u_n])$ ($u_i\in F^\times$) together with elements
+\begin{equation}\label{eq:goodgenerator}
+ \operatorname{Tr}_{E/F}\bigl([u_1]\cdots[u_d]B_a\bigr),
+ \qquad 2a+d=n,\quad a\ge 1,
+\end{equation}
+where $E=F(\mu_m^{\otimes a})$, $u_1,\dots,u_d\in E^\times$, and
+$B_a\in K_{2a}(E;\Z/m)$ satisfies $c_{2a,2a}(B_a)=0$. When $d=0$, the
+class $\operatorname{Tr}_{E/F}(B_a)$ is the pullback of a class over a subfield
+$k_0\subseteq F$ with $\operatorname{cd}_\ell(k_0)\le 2$.
+\end{proposition}
+\begin{proof}
+For $a=0$ ($w=n$), the reductions $r_m([u_1]\cdots[u_n])\in F^n K_n(F;\Z/m)$
+lift the symbols generating $E_2^{0,-n}$
+\cite[Proposition~3.3]{GeisserLevine}. For each $a\ge 1$ ($w=n-a$), set
+$B_a=\res_{E/k}(B_a^\circ)$ using Lemma~\ref{lem:small-bott-lift}, so
+$c_{2a,2a}(B_a)=0$. For any $u_1,\dots,u_d\in E^\times$, the transferred
+product \eqref{eq:goodgenerator} lies in $F^w K_n(F;\Z/m)$. Multiplication
+and transfer in the spectral sequence send the classes of
+$[u_1],\dots,[u_d]$ and $B_a$ to
+$\cor_{E/F}((u_1)\cup\cdots\cup(u_d)\cup\xi_a)\in E_2^{w-n,-w}$.
+By Lemma~\ref{lem:weight-symbols} these classes generate $E_2^{w-n,-w}$,
+so the elements $r_m([u_1]\cdots[u_n])$ and \eqref{eq:goodgenerator} map
+onto generators of $E_\infty^{w-n,-w}=\operatorname{gr}^w K_n(F;\Z/m)$
+for every $w$. Since the filtration $F^\bullet K_n(F;\Z/m)$ is finite and
+exhaustive, these elements generate $K_n(F;\Z/m)$. When $d=0$, flat base
+change along $E\cong F\otimes_{k_0}k$ gives
+$\operatorname{Tr}_{E/F}(B_a)=\res_{F/k_0}(\operatorname{Tr}_{k/k_0}(B_a^\circ))$.
+\end{proof}
+
+Now assume $r\ge 2$, and if $\ell=2$ assume that the image of $G_F$ in
+$\operatorname{Aut}(\mu_m)\cong(\Z/m)^\times$ omits $-1\bmod m$ (which
+holds for every $r\ge 2$ when $\sqrt{-1}\in F$, and for all sufficiently
+large $r$ when $F$ is nonexceptional at two; in particular,
+$-1\notin\chi_2(G_F)$). Under these assumptions, Kahn constructs a
+canonical direct-sum decomposition
+\begin{equation}\label{eq:kahn-iso}
+ B_F^n\colon\bigoplus_{\lceil n/2\rceil\le w\le n}
+    H^{2w-n}(F,\mu_m^{\otimes w})\xrightarrow{\ \sim\ }K_n(F;\Z/m),
+\end{equation}
+functorial in the field and compatible with products, finite separable
+transfers, and discrete-valuation residues \cite[Theorem~1(a),
+Proposition~2.1, and Introduction, Remark~(8)]{Kahn} (combined at odd
+primes with the norm-residue theorem \cite{BK}). Write
+\[
+ b_{F,m}=g_{n,m}^{-1}\circ\operatorname{pr}_n\circ(B_F^n)^{-1}
+ \colon K_n(F;\Z/m)\longrightarrow\KM_n(F)/m
+\]
+for the weight-$n$ component of $(B_F^n)^{-1}$.
+
+\begin{lemma}\label{lem:canonical-generators}
+Under the above assumptions on $m=\ell^r$ ($r\ge 2$), fix a weight
+$\lceil n/2\rceil\le w\le n$ and let $a=n-w$, $d=2w-n$, and
+$E=F(\mu_m^{\otimes a})$. Choose a generator $\xi\in H^0(E,\mu_m^{\otimes a})$
+(with $\xi=1$ and $E=F$ for $a=0$), and let $C_a=B_E^{2a}(\xi)\in K_{2a}(E;\Z/m)$
+(with $C_0=1$). Then:
+\begin{enumerate}
+\item The image of the weight-$w$ summand under $B_F^n$ is generated by
+\begin{equation}\label{eq:kahngenerator}
+ B_F^n\bigl(\cor_{E/F}((u_1)\cup\cdots\cup(u_d)\cup\xi)\bigr)
+   =\operatorname{Tr}_{E/F}\bigl([u_1]\cdots[u_d]C_a\bigr),
+     \qquad u_j\in E^\times,
+\end{equation}
+and for $w=n$ ($a=0$) it sends $g_{n,m}(\{u_1,\dots,u_n\})$ to
+$r_m([u_1]\cdots[u_n])$.
+\item For every $a\ge 1$, one has $c_{2a,2a}(C_a)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) By Lemma~\ref{lem:weight-symbols}, the classes
+$\cor_{E/F}((u_1)\cup\cdots\cup(u_d)\cup\xi)$ generate
+$H^d(F,\mu_m^{\otimes w})$, and \eqref{eq:kahngenerator} follows from
+Kahn's multiplicativity, transfer compatibility, and normalization on
+symbols \cite[(2.1)--(2.3) and Proposition~2.1(v)]{Kahn}, noting that
+internal mod-$m$ multiplication by $r_m([u_j])$ agrees with the module
+action of $[u_j]\in\KQ_1(E)$ \cite[Remark~1.1(b)]{Kahn}.
+
+(2) When $a=1$, $C_1=B_E^2(\xi)$ is the Bott element attached to the
+primitive $m$th root of unity $\xi\in E^\times$
+\cite[Proposition~2.1(v) and Appendix~B.5]{Kahn}, which arises from a
+one-dimensional representation of $\Z/m$ and therefore satisfies
+$c_{2,2}(C_1)=0$ \cite[Definition~2.7.2]{WeibelC}. (If $\ell=2$,
+switching between the two Moore dualities on $P^2(m)$ shifts the class by
+$\eta_{\mathrm{top}}\partial C_1=\{-1,\xi\}$; since $4\mid m$, we have
+$-1=\xi^{m/2}$, so $\{-1,\xi\}=(m/2)\{\xi,\xi\}=0$ as $2\{\xi,\xi\}=0$.)
+When $a\ge 2$, let $k=E\cap P\subseteq E$ be the subfield constructed in
+Lemma~\ref{lem:small-bott-lift}, so that $\xi\in H^0(k,\mu_m^{\otimes a})$
+and $\operatorname{cd}_\ell(k)\le 2$. When $\ell=2$, the image of $G_k$
+on $\mu_m$ is $\operatorname{Gal}(P/k)\subseteq\operatorname{Gal}(P/k_0)$
+and hence omits $-1\bmod m$, so $B_k^{2a}$ is defined. By functoriality,
+$C_a=\res_{E/k}B_k^{2a}(\xi)$, and $c_{2a,2a}(C_a)=0$ because
+$H^{2a}(k,\mu_m^{\otimes 2a})=0$ for $2a\ge 4>\operatorname{cd}_\ell(k)$.
+\end{proof}
+
+\begin{theorem}\label{thm:coordinate-chern}
+Let $F$ be any field, $n\ge 3$, and $m=\ell^r$ with $\ell\ne\operatorname{char}F$
+and $r\ge 2$. If $\ell=2$, assume that the image of $G_F$ on $\mu_m$
+omits $-1\bmod m$. Then for every $y\in K_n(F;\Z/m)$,
+\begin{equation}\label{eq:coordinate-chern}
+   c_{n,n}(y)=(-1)^{n-1}(n-1)!\,g_{n,m}\bigl(b_{F,m}(y)\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $F$ is a finite field, then $\operatorname{cd}_\ell(F)\le 1<n$, so
+both $H^n(F,\mu_m^{\otimes n})$ and $\KM_n(F)/m$ vanish and both sides of
+\eqref{eq:coordinate-chern} are zero. Assume $F$ is infinite. By
+additivity of $c_{n,n}$ for $n\ge 3$ \cite[Proposition~2.4]{WeibelC}, it suffices to check
+\eqref{eq:coordinate-chern} on the generators \eqref{eq:kahngenerator} in
+each weight $w$.
+\begin{itemize}
+\item For $w=n$ ($a=0$), Proposition~\ref{prop:units} and
+Lemma~\ref{lem:compare} give
+\[
+ c_{n,n}\bigl(r_m([u_1]\cdots[u_n])\bigr)
+ =(-1)^{n-1}(n-1)!\,g_{n,m}(\{u_1,\dots,u_n\}).
+\]
+\item For $a\ge 1$ and $d\ge 1$, write $[u_1]\cdots[u_d]C_a=[u_1]z$ with
+$z=[u_2]\cdots[u_d]C_a\in K_{n-1}(E;\Z/m)$. Lemma~\ref{lem:unit-chern-product}
+and Lemma~\ref{lem:canonical-generators}(2) give
+$c_{n,n}([u_1]z)=0$, so Proposition~\ref{lem:transfer} gives
+$c_{n,n}\bigl(\operatorname{Tr}_{E/F}([u_1]z)\bigr)=0$.
+\item For $a\ge 2$ and $d=0$ ($n=2a\ge 4$), the summand is
+$H^0(F,\mu_m^{\otimes a})$. Let $k_0=F\cap P\subseteq F$ be the subfield
+from Lemma~\ref{lem:small-bott-lift}. Since $G_F$ acts on
+$\mu_m^{\otimes a}$ through
+$\operatorname{Gal}(FP/F)\xrightarrow{\sim}\operatorname{Gal}(P/k_0)$,
+every $\eta\in H^0(F,\mu_m^{\otimes a})$ lies in
+$H^0(k_0,\mu_m^{\otimes a})$, and $B_{k_0}^n$ is defined (at $\ell=2$,
+the image of $G_{k_0}$ on $\mu_m$ equals that of $G_F$). By
+functoriality, $B_F^n(\eta)=\res_{F/k_0}B_{k_0}^n(\eta)$, so its Chern
+class restricts from $H^n(k_0,\mu_m^{\otimes n})=0$
+($\operatorname{cd}_\ell(k_0)\le 2<n$).
+\end{itemize}
+Thus $c_{n,n}$ vanishes on every summand of weight $w<n$ and agrees with
+$(-1)^{n-1}(n-1)!\,g_{n,m}\circ b_{F,m}$ on weight $n$. (Note that on
+weights $w<n$, this sharpens Kahn's scaled vanishing
+$n\,c_{n,n}(B_F^n(\eta))=0$ \cite[Proposition~6.2]{Kahn} by removing the
+multiplier $n$ for $n\ge 3$.)
+\end{proof}
+
+\begin{theorem}\label{thm:good}
+Let $F$ be an infinite field, $n\ge 3$, and $\ell\ne\operatorname{char}F$
+a prime. Assume either that $\ell$ is odd, or that $\ell=2$ and $F$ is
+nonexceptional at two. Then
+\[
+ \psi_n\bigl(\KQ_n(F)\bigr)\subseteq\ell^{v_\ell((n-1)!)}\KM_n(F).
+\]
+More strongly, for $m=\ell^r$ (with $r\ge 1$ arbitrary if $\ell$ is odd,
+and $r$ sufficiently large if $\ell=2$), the image of
+$c_{n,n}\colon K_n(F;\Z/m)\to H^n(F,\mu_m^{\otimes n})$ equals
+$(n-1)!H^n(F,\mu_m^{\otimes n})$.
+\end{theorem}
+\begin{proof}
+For $r\ge 2$ (with $r$ large enough at $\ell=2$ that $-1\bmod 2^r\notin\chi_2(G_F)\bmod 2^r$),
+$b_{F,m}$ is surjective onto $\KM_n(F)/m$, so
+Theorem~\ref{thm:coordinate-chern} gives
+$\im(c_{n,n})=(n-1)!H^n(F,\mu_m^{\otimes n})$. For odd $\ell$ and
+$r=1$, use the filtered generators of Proposition~\ref{lem:generators}.
+If $a\ge 1$ and $d>0$, Lemma~\ref{lem:unit-chern-product} gives zero on
+the product since $c_{2a,2a}(B_a)=0$, and Proposition~\ref{lem:transfer}
+gives zero after transfer. If $d=0$, the transferred class descends to
+$k_0$ with $\operatorname{cd}_\ell(k_0)\le 2<n$, so its Chern class
+vanishes by naturality. Products of $n$ units give
+$(n-1)!H^n(F,\mu_\ell^{\otimes n})$ by Proposition~\ref{prop:units} and
+Lemma~\ref{lem:compare}.
+
+For the integral divisibility, set $e=v_\ell((n-1)!)$ and choose
+$r\ge\max(2,e)$ (with $-1\bmod 2^r\notin\chi_2(G_F)\bmod 2^r$ when
+$\ell=2$). For any $x\in\KQ_n(F)$, Lemma~\ref{lem:compare}
+and injectivity of $g_{n,m}$ show that $\psi_n(x)\bmod\ell^r$ lies in
+$\ell^e(\KM_n(F)/\ell^r)$, whence $\psi_n(x)\in\ell^e\KM_n(F)$.
+\end{proof}
+
+\section{Mod-\texorpdfstring{{\boldmath$2$}}{2} vanishing on effective covers}\label{sec:covers}
+Throughout Sections~\ref{sec:covers}--\ref{sec:stable}, $F$ is a field
+of characteristic zero. Recall the effective covers $f_j\mathrm{KGL}$ and
+their slice fiber sequences
+\begin{equation}\label{eq:slice}
+ f_j\mathrm{KGL}\simeq\Sigma^{2j,j}\mathrm{kgl},\qquad
+ f_{j+1}\mathrm{KGL}\longrightarrow f_j\mathrm{KGL}
+              \longrightarrow\Sigma^{2j,j}\mathrm H\Z,
+\end{equation}
+where $\mathrm{kgl}=f_0\mathrm{KGL}$ is very effective
+\cite[Theorem~1.1 and Example~1.3]{Bachmann}. Because $f_j\mathrm{KGL}$
+is already $j$-connective in Morel's homotopy $t$-structure, its zeroth
+space
+\[
+ X_j=\mathrm{BGL}\langle 2j,j\rangle=\Omega^\infty f_j\mathrm{KGL}
+ \qquad(j\ge 1)
+\]
+agrees with the motivic connective covers of
+\cite[Examples~4.4.2--4.4.3]{ABH}; in particular,
+$X_1=\mathrm{BGL}\langle 2,1\rangle=\mathrm{BGL}$ and
+$X_2=\mathrm{BGL}\langle 4,2\rangle=\mathrm{BSL}$. Universal Chern classes
+on $X_j$ are the pullbacks of the universal classes on $\{0\}\times\mathrm{BGL}\subseteq\Z\times\mathrm{BGL}$.
+
+For $j\ge 2$, let $\varepsilon_j\colon\Sigma^\infty X_j\to f_j\mathrm{KGL}$
+be the counit of $(\Sigma^\infty,\Omega^\infty)$ (with respect to
+$\mathbb P^1$-stabilization), and form the fiber sequence in
+$\mathrm{SH}(F)$:
+\[
+ C_j\longrightarrow\Sigma^\infty X_j\xrightarrow{\ \varepsilon_j\ }
+ f_j\mathrm{KGL}\longrightarrow\Sigma C_j.
+\]
+Using the motivic Freudenthal suspension theorem of
+Asok--Bachmann--Hopkins \cite[Theorem~6.3.3]{ABH}, we control the weak
+cellularity of $C_j$ and deduce a comparison between stable operations on
+$f_j\mathrm{KGL}$ and unstable motivic cohomology of $X_j$.
+
+\begin{lemma}\label{lem:counit-fiber}
+For every $j\ge 2$, the fiber $C_j$ belongs to the weak cellular class
+$\mathcal O(S^{4j,2j})$ of \cite[\S3]{ABH}, which in effective spectra is
+the full subcategory generated under colimits and extensions by
+$S^{4j,2j}\wedge\Sigma^\infty U_+$ for $U\in\mathrm{Sm}_F$
+\cite[Proposition~3.2.4 and Lemma~3.2.7]{ABH}.
+\end{lemma}
+\begin{proof}
+Since $\mathrm{kgl}$ is very effective, both $f_j\mathrm{KGL}$ and $X_j$
+belong to $\mathcal O(S^{2j,j})$ in their respective categories
+\cite[Proposition~3.2.12 and Remark~3.3.9]{ABH}, and $\Sigma^\infty X_j$
+also belongs to $\mathcal O(S^{2j,j})$. Consequently $C_j$ is effective
+and $(j-1)$-connective in the homotopy $t$-structure ($j\ge 2$), hence
+very effective, and $\Omega^\infty C_j$ is $\A^1$-connected.
+
+Let $u\colon X_j\to\Omega^\infty\Sigma^\infty X_j$ be the stabilization
+unit. Apply \cite[Theorem~6.3.3]{ABH} with $(p,q)=(2j,j)$. Both $q$ and
+$p-q$ are at least two, and $\min(2p-1,p+2q-1)=4j-1$. Hence
+\[
+ \operatorname{fib}(u)\in\mathcal O(S^{4j-1,2j}).
+\]
+By the triangle identity $\Omega^\infty\varepsilon_j\circ u=\mathrm{id}_{X_j}$
+in the fiber sequence
+$\Omega^\infty C_j\to\Omega^\infty\Sigma^\infty X_j\xrightarrow{\Omega^\infty\varepsilon_j}X_j$,
+the fiber sequence of the composite identifies
+$\operatorname{fib}(u)\simeq\Omega\Omega^\infty C_j$.
+The section $u$ also makes $(\Omega^\infty\varepsilon_j)_*$ surjective
+on $\pi_2^{\A^1}$, so $\pi_1^{\A^1}(\Omega^\infty C_j)$ embeds into
+$\pi_1^{\A^1}(\Omega^\infty\Sigma^\infty X_j)=0$ (which vanishes because
+$\Sigma^\infty X_j\in\mathcal O(S^{2j,j})$ with $j\ge 2$). Delooping
+$\Omega\Omega^\infty C_j$ along $\sph^1$ via \cite[Lemma~3.1.29]{ABH}
+gives $\Omega^\infty C_j\in\mathcal O(S^{4j,2j})$.
+
+Let $L^{4j,2j}$ be the nullification functor of \cite[\S3]{ABH}. By
+Proposition~3.2.4 and Proposition~3.2.12 of \cite{ABH}, $L^{4j,2j}C_j$
+remains very effective and satisfies
+\[
+ \Omega^\infty(L^{4j,2j}C_j)\simeq L^{4j,2j}(\Omega^\infty C_j)\simeq *.
+\]
+For a very effective spectrum $E$ with $\Omega^\infty E\simeq *$, each
+mapping space $\operatorname{Map}(\Sigma^\infty U_+,E)$ is contractible.
+The very effective category is generated by these objects under colimits
+and extensions, so $E=0$. Applying this to $L^{4j,2j}C_j$ gives
+$C_j\in\mathcal O(S^{4j,2j})$.
+\end{proof}
+
+\begin{proposition}\label{lem:general-counit}
+Let $j\ge 2$ and let $R=\Z$ or $\Z/m$. Pullback along $\varepsilon_j$
+induces a homomorphism
+\[
+ \rho_{j,a}\colon [f_j\mathrm{KGL},\Sigma^{2a,a}\mathrm H R]
+       \longrightarrow
+ \widetilde H^{2a,a}(X_j;R),
+\]
+which is an isomorphism for $0\le a<2j$ and injective for $a=2j$. When
+$R=\Z$ and $a=2j$, the cokernel of $\rho_{j,2j}$ is torsion-free;
+equivalently, if a nonzero integer multiple of an integral class in
+$\widetilde H^{4j,2j}(X_j;\Z)$ lies in $\im(\rho_{j,2j})$, then the class
+itself lifts to a unique stable map on $f_j\mathrm{KGL}$.
+\end{proposition}
+\begin{proof}
+Set $Y_R=\Sigma^{2a,a}\mathrm H R$ and evaluate maps from a generator
+$G=S^{4j,2j}\wedge\Sigma^\infty U_+$ of $\mathcal O(S^{4j,2j})$:
+\begin{itemize}
+\item If $a<2j$, then $[\Sigma^i G,Y_R]=H^{2a-4j-i,a-2j}(U;R)=0$ for all
+$i\ge 0$ because the weight $a-2j$ is negative. Since $C_j\in\mathcal O(S^{4j,2j})$
+by Lemma~\ref{lem:counit-fiber}, passing to colimits and extensions gives
+$[C_j,Y_R]=[\Sigma C_j,Y_R]=0$, so $\rho_{j,a}$ is an isomorphism.
+\item If $a=2j$, then $[\Sigma^{1+i}G,Y_R]=H^{-1-i,0}(U;R)=0$ for all
+$i\ge 0$ because weight-zero motivic cohomology is concentrated in degree
+zero. Passing to colimits and extensions gives $[\Sigma C_j,Y_R]=0$, so
+$\rho_{j,2j}$ is injective and its cokernel embeds into $[C_j,Y_R]$.
+\end{itemize}
+When $R=\Z$ and $a=2j$, applying $[C_j,-]$ to
+$Y_\Z\xrightarrow{m}Y_\Z\to Y_{\Z/m}$ yields an exact sequence
+\[
+ [\Sigma C_j,Y_{\Z/m}]\longrightarrow[C_j,Y_\Z]\xrightarrow{\ m\ }[C_j,Y_\Z]
+\]
+for every $m\ge 2$. Since $[\Sigma C_j,Y_{\Z/m}]=0$, multiplication by
+$m$ is injective on $[C_j,Y_\Z]$, proving torsion-freeness.
+\end{proof}
+
+We now lift the mod-$m$ reductions of classes in $\KQ_n(F)$ to the $q$th
+effective cover; in even degree $n=2k$, the only possible obstruction
+lies in weight $k$.
+
+\begin{lemma}\label{lem:general-lift}
+For $n\ge 2$ and $m\ge 2$, let $q=\lfloor n/2\rfloor+1$. The
+canonical homomorphism
+\[
+ \pi_{n,0}(f_q\mathrm{KGL}/m)(F)\longrightarrow K_n(F;\Z/m)
+\]
+is injective, and its image contains $r_m(x)$ for every $x\in\KQ_n(F)$.
+\end{lemma}
+\begin{proof}
+The cofiber of $f_0\mathrm{KGL}\to\mathrm{KGL}$ is right orthogonal to
+effective spectra. The same holds after reduction modulo $m$, so
+$\pi_{n,0}(f_0\mathrm{KGL}/m)(F)\cong K_n(F;\Z/m)$. For $0\le j<q$
+the slice sequence \eqref{eq:slice} modulo $m$ gives
+\[
+ H^{2j-n-1,j}(F;\Z/m)\longrightarrow\pi_{n,0}(f_{j+1}\mathrm{KGL}/m)(F)
+ \longrightarrow\pi_{n,0}(f_j\mathrm{KGL}/m)(F)
+ \longrightarrow H^{2j-n,j}(F;\Z/m).
+\]
+Because $j\le\lfloor n/2\rfloor$, we have $2j-n-1<0$, so
+$H^{2j-n-1,j}(F;\Z/m)\cong H^{2j-n-1}_{\et}(F,\mu_m^{\otimes j})=0$ at
+every step, proving injectivity. Whenever $2j<n$, the group
+$H^{2j-n,j}(F;\Z/m)$ also has negative cohomological degree and vanishes;
+this already gives surjectivity when $n$ is odd.
+
+When $n=2k$ ($k\ge 1$), $r_m(x)$ lifts uniquely to
+$\pi_{2k,0}(f_k\mathrm{KGL}/m)(F)$, and to lift it further to
+$f_{k+1}\mathrm{KGL}/m$ it suffices to show that its boundary image in
+$H^{0,k}(F;\Z/m)\cong(\mu_m^{\otimes k})^{G_F}$ vanishes. Restriction to an
+algebraic closure $\overline F$ is injective on $(\mu_m^{\otimes k})^{G_F}$
+(smooth base change commutes with $f_j$ by adjunction, and $\pi_{2k,0}$
+commutes with filtered colimits of finite extensions of $F$). Over
+$\overline F$, Suslin's divisibility theorem \cite{SuslinClosed} shows
+that $\KQ_{2k}(\overline F)$ is $m$-divisible for $2k\ge 2$, so
+$r_m(x|_{\overline F})=0$ in $K_{2k}(\overline F;\Z/m)$. By injectivity
+over $\overline F$, the lift in $\pi_{2k,0}(f_k\mathrm{KGL}/m)(\overline F)$
+vanishes, so its boundary image vanishes over $\overline F$ and hence
+already over $F$.
+\end{proof}
+
+Applying Lemma~\ref{lem:general-lift} with $m=4$, we now use Voevodsky's
+motivic Steenrod square $\operatorname{Sq}^2$ \cite{VoevPowers} to prove
+that $\psi_n(x)\in 2\KM_n(F)$ for every $n\ge 3$ and every
+$x\in\KQ_n(F)$. In degrees $n=3$ and $n=4$, this gives the full
+$2$-primary part of Theorem~\ref{thm:main}.
+
+Recall from \cite[\S\S2, 9]{VoevPowers} that on mod-$2$ motivic
+cohomology $H^{*,*}(-;\mathbb F_2)$, the Bockstein $\operatorname{Sq}^1$
+has bidegree $(+1,0)$, the operation $\operatorname{Sq}^2$ has bidegree
+$(+2,+1)$ and commutes with both simplicial and $\mathbb P^1$-suspension
+\cite[\S12]{VoevPowers,HKO}, and Cartan's formula reads
+\begin{equation}\label{eq:cartan}
+ \operatorname{Sq}^2(x\cup y)
+ =\operatorname{Sq}^2(x)\cup y+x\cup\operatorname{Sq}^2(y)
+  +\tau\,\operatorname{Sq}^1(x)\cup\operatorname{Sq}^1(y),
+\end{equation}
+where $\tau\in H^{0,1}(F;\mathbb F_2)\cong\mu_2(F)$ is the class
+corresponding to $-1$.
+
+\begin{lemma}\label{lem:wu-class}
+For $n\ge 3$, let $q=\lfloor n/2\rfloor+1$. There exists an integral
+class $\gamma_n\in\widetilde H^{2n-2,n-1}(X_q;\Z)$ whose mod-$2$
+reduction $\bar\gamma_n$ satisfies
+\begin{equation}\label{eq:wu-sq2}
+ \bar c_n=\operatorname{Sq}^2(\bar\gamma_n)
+ \quad\text{in }\widetilde H^{2n,n}(X_q;\mathbb F_2),
+\end{equation}
+where $\bar c_n$ denotes the mod-$2$ reduction of $c_n|_{X_q}$.
+\end{lemma}
+\begin{proof}
+Set $j=\lceil n/2\rceil\ge 2$ and $u=q-j\in\{0,1\}$, so that
+$v=n-u=2j-1$ is odd. Because $n<2q$, Proposition~\ref{lem:general-counit}
+gives a unique stable map $f_q\mathrm{KGL}\to\Sigma^{2n,n}\mathrm H\Z$
+representing $c_n|_{X_q}$. Desuspending by $\Sigma^{2u,u}$ produces a
+stable map $\alpha\colon f_j\mathrm{KGL}\to\Sigma^{2v,v}\mathrm H\Z$. Let
+us compute its pullback to $X_j$:
+\begin{itemize}
+\item When $n$ is odd ($u=0$), we have $q=j$, $v=n$, and the pullback of $\alpha$ to $X_j$ is $c_v$.
+\item When $n$ is even ($u=1$), the adjoint map $\Sigma^{2,1}X_j\to X_{j+1}$
+classifies external multiplication by the Bott bundle on $\mathbb P^1$,
+so Lemma~\ref{lem:bott-chern} with $t=1$ shows that the pullback of $\alpha$ to $X_j$
+is $(-1)^{n-1}s_v=-s_v$. By Proposition~\ref{lem:general-counit}
+and $j$-effectivity, $c_1=\dots=c_{j-1}=0$ on $X_j$. Any product of two
+or more nonvanishing Chern classes on $X_j$ therefore has weight at least
+$2j>2j-1=v$, so all decomposable terms in Newton's formula for $s_v$
+vanish on $X_j$ and $-s_v=(-1)^v v c_v=-v c_v$.
+\end{itemize}
+Since $v$ is odd, in both cases the pullback of the mod-$2$ reduction of $\alpha$ to $X_j$
+is $\bar c_v\in\widetilde H^{2v,v}(X_j;\mathbb F_2)$.
+
+Next we apply Voevodsky's Wu formula on a splitting space: for formal
+Chern roots $x_i\in H^{2,1}(-;\mathbb F_2)$ lifted from integral line
+bundles, one has $\operatorname{Sq}^1(x_i)=0$ and
+$\operatorname{Sq}^2(x_i)=x_i^2$ \cite[Lemma~9.8]{VoevPowers}. Thus the
+$\tau$-term in \eqref{eq:cartan} vanishes on products of Chern roots, and
+$\operatorname{Sq}^2$ acts as the derivation $x_i\mapsto x_i^2$ on
+elementary symmetric polynomials: for every $r\ge 1$,
+\[
+ \operatorname{Sq}^2(\bar c_r)
+ =\bar c_1\bar c_r-(r+1)\bar c_{r+1}
+ =\bar c_1\bar c_r+(r+1)\bar c_{r+1}.
+\]
+Taking $r=v-1=2j-2$ on $X_j$ (where $\bar c_1=0$ and $r+1=v$ is odd)
+gives $\operatorname{Sq}^2(\bar c_{v-1})=\bar c_v$ in
+$\widetilde H^{2v,v}(X_j;\mathbb F_2)$. Since $v-1<v<2j$,
+Proposition~\ref{lem:general-counit} (for $R=\Z$ in weight $v-1$ and
+$R=\mathbb F_2$ in weight $v$) lifts $c_{v-1}|_{X_j}$ to a stable map
+$\tilde\gamma\colon f_j\mathrm{KGL}\to\Sigma^{2v-2,v-1}\mathrm H\Z$ such
+that $\operatorname{Sq}^2\circ\bar{\tilde\gamma}=\bar\alpha$. Since suspension
+by $\Sigma^{2u,u}$ commutes with $\operatorname{Sq}^2$, the pullback of
+$\Sigma^{2u,u}\tilde\gamma$ to $X_q$ gives an integral class
+$\gamma_n\in\widetilde H^{2n-2,n-1}(X_q;\Z)$ satisfying \eqref{eq:wu-sq2}.
+\end{proof}
+
+\begin{lemma}\label{lem:moore-square}
+For $n\ge 3$, let $g\colon P^n(2)\to P^n(4)$ be the map of simplicial
+Moore spaces sitting in the morphism of cofiber sequences
+\[
+\begin{tikzcd}
+\sph^{n-1} \arrow[r,"2"] \arrow[d,equal]
+& \sph^{n-1} \arrow[r,"i_2"] \arrow[d,"2"]
+& P^n(2) \arrow[r,"q_2"] \arrow[d,"g"]
+& \sph^n \arrow[d,equal] \\
+\sph^{n-1} \arrow[r,"4"']
+& \sph^{n-1} \arrow[r,"i_4"']
+& P^n(4) \arrow[r,"q_4"']
+& \sph^n.
+\end{tikzcd}
+\]
+Then $\operatorname{Sq}^2(g^*\xi)=0$ in $\widetilde H^{2n,n}(P^n(2);\mathbb F_2)$
+for every $\xi\in\widetilde H^{2n-2,n-1}(P^n(4);\mathbb F_2)$.
+\end{lemma}
+\begin{proof}
+By commutativity of the middle square, $i_2^*(g^*\xi)=[2]^*(i_4^*\xi)=2\,i_4^*\xi=0$
+in $\widetilde H^{2n-2,n-1}(\sph^{n-1};\mathbb F_2)$. Exactness of the
+top cofiber sequence therefore shows that $g^*\xi=q_2^*(\eta)$ for some
+class $\eta\in\widetilde H^{2n-2,n-1}(\sph^n;\mathbb F_2)$. Under
+simplicial desuspension, $\eta$ corresponds to an element of
+$H^{n-2,n-1}(F;\mathbb F_2)$.
+
+By motivic-to-\'etale comparison and the mod-$2$ norm-residue isomorphism,
+every element of $H^{n-2,n-1}(F;\mathbb F_2)$ has the form $\tau\cup a$
+with $a\in H^{n-2,n-2}(F;\mathbb F_2)$. Applying Cartan's formula
+\eqref{eq:cartan} gives
+\[
+ \operatorname{Sq}^2(\tau\cup a)
+ =\operatorname{Sq}^2(\tau)\cup a
+  +\tau\cup\operatorname{Sq}^2(a)
+  +\tau\cup\operatorname{Sq}^1(\tau)\cup\operatorname{Sq}^1(a).
+\]
+Here $\operatorname{Sq}^2(\tau)=0$ by Voevodsky's instability bound on
+$H^{0,1}$ \cite[Lemma~9.9]{VoevPowers}, while both
+$\operatorname{Sq}^2(a)\in H^{n,n-1}(F;\mathbb F_2)$ and
+$\operatorname{Sq}^1(a)\in H^{n-1,n-2}(F;\mathbb F_2)$ vanish because
+their cohomological degrees exceed their weights. Hence
+$\operatorname{Sq}^2(\tau\cup a)=0$. Since $\operatorname{Sq}^2$ commutes
+with simplicial suspension and with $q_2^*$, we obtain
+$\operatorname{Sq}^2(g^*\xi)=q_2^*\operatorname{Sq}^2(\eta)=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:div-two}
+Let $F$ be a field of characteristic zero. For every $n\ge 3$ and every
+$x\in\KQ_n(F)$, one has $\psi_n(x)\in 2\KM_n(F)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:general-lift}, lift $r_4 x\in K_n(F;\Z/4)$ to a pointed
+map $f\colon P^n(4)\to X_q$. Combining Lemma~\ref{lem:wu-class} with
+Lemma~\ref{lem:moore-square} applied to $\xi=f^*\bar\gamma_n$ gives
+\[
+ (f\circ g)^*\bar c_n
+ =g^*\operatorname{Sq}^2(f^*\bar\gamma_n)
+ =\operatorname{Sq}^2(g^*f^*\bar\gamma_n)=0
+ \quad\text{in }\widetilde H^{2n,n}(P^n(2);\mathbb F_2).
+\]
+On the other hand, Lemma~\ref{lem:compare} and \eqref{eq:moore} show that
+$f^*c_n=q_4^*((-1)^{n-1}\psi_n(x)\bmod 4)$ in $\widetilde H^{2n,n}(P^n(4);\Z)$.
+After reduction modulo $2$, the pullback along $g$ and the equality
+$q_4\circ g=q_2$ give $q_2^*(\psi_n(x)\bmod 2)=(f\circ g)^*\bar c_n=0$. Finally, in the
+mod-$2$ cohomology sequence of
+$\sph^{n-1}\xrightarrow{2}\sph^{n-1}\to P^n(2)\xrightarrow{q_2}\sph^n\xrightarrow{2}\sph^n$,
+multiplication by $2$ is zero, so
+$q_2^*\colon\KM_n(F)/2\cong\widetilde H^{2n,n}(\sph^n;\mathbb F_2)\to\widetilde H^{2n,n}(P^n(2);\mathbb F_2)$
+is injective. Hence $\psi_n(x)\bmod 2=0$.
+\end{proof}
+
+\begin{remark}\label{rem:low-degrees}
+For $n=3$, the argument takes place on $X_2=\mathrm{BSL}$ via
+$\bar c_3=\operatorname{Sq}^2(\bar c_2)$; for $n=4$, one Bott
+desuspension from $X_3$ to $X_2$ sends $c_4$ to $-3c_3\equiv\bar c_3\pmod 2$.
+This already gives the full $2$-primary divisibility in degrees $3$ and
+$4$ ($v_2(2!)=v_2(3!)=1$). In degree $n=6$, the same step gives $-5c_5$
+on $X_3$ and proves $2\mid\psi_6(x)$, while the remaining two factors of
+$2$ in $5!=120$ require the integral stable division developed next.
+\end{remark}
+
+\section{The slice tower and quadratic descent}\label{sec:stable}\label{sec:descent}
+Continue with $\operatorname{char}F=0$ and assume now that $n\ge 5$. In
+Section~\ref{sec:covers} we worked on $X_j$ ($j=\lceil n/2\rceil$), where
+all decomposable Chern monomials vanish in weight $2j-1$. Here we
+desuspend one step further to $X_s=\mathrm{BGL}\langle 2s,s\rangle$ for
+$s=j-1=\lfloor(n-1)/2\rfloor\ge 2$; in weight $2s$ the single
+decomposable term $c_s^2$ remains and makes the Newton polynomial
+$s_{2s}$ divisible by $2$ integrally.
+
+Let $e\colon\mathrm{kgl}\to\mathrm H\Z$ denote the zeroth slice map from
+\eqref{eq:slice}. The pullback of its $\Sigma^{2s,s}$-suspension
+$f_s\mathrm{KGL}\to\Sigma^{2s,s}\mathrm H\Z$ to $X_s$ is the integral
+class $\Omega^\infty\Sigma^{2s,s}e\in\widetilde H^{2s,s}(X_s;\Z)$.
+
+\begin{lemma}\label{lem:cover-newton}
+For every $s\ge 2$, one has $c_1=\dots=c_{s-1}=0$ on $X_s$,
+\begin{equation}\label{eq:lowest-chern}
+ c_s=(-1)^{s-1}(s-1)!\,\Omega^\infty\Sigma^{2s,s}e
+ \quad\text{in }\widetilde H^{2s,s}(X_s;\Z),
+\end{equation}
+and the $2s$-th Newton polynomial on $X_s$ is given integrally by
+\[
+ s_{2s}=s(c_s^2-2c_{2s}).
+\]
+\end{lemma}
+\begin{proof}
+For $0<r<s$, Proposition~\ref{lem:general-counit} gives
+$\widetilde H^{2r,r}(X_s;\Z)\cong[f_s\mathrm{KGL},\Sigma^{2r,r}\mathrm H\Z]=0$
+since $r-s<0$, so $c_1=\dots=c_{s-1}=0$. In weight $s$,
+applying $[-,\mathrm H\Z]$ to $f_1\mathrm{KGL}\to\mathrm{kgl}\to\mathrm H\Z$
+shows that $[\mathrm{kgl},\mathrm H\Z]=\Z e$ (since
+$[f_1\mathrm{KGL},\mathrm H\Z]=[\Sigma f_1\mathrm{KGL},\mathrm H\Z]=0$ by
+negative weight; cf.\ \cite[Lemma~3.2]{Navarro}), so
+$[f_s\mathrm{KGL},\Sigma^{2s,s}\mathrm H\Z]=\Z(\Sigma^{2s,s}e)$. By
+Proposition~\ref{lem:general-counit}, $c_s|_{X_s}$ is an integer multiple
+of $\Omega^\infty\Sigma^{2s,s}e$. The shifted unit $S^{2s,s}\to X_s$
+classifies the external product of $s$ Bott bundles, on which
+$\Omega^\infty\Sigma^{2s,s}e$ evaluates to $1$; applying
+Lemma~\ref{lem:bott-chern} with $n=t=s$ and $V=[\mathcal O]$ determines
+the coefficient $(-1)^{s-1}(s-1)!$
+(compare \cite[Examples~4.4.2--4.4.3]{ABH}).
+
+Finally, in the polynomial ring $\Z[c_1,\dots,c_{2s}]/(c_1,\dots,c_{s-1})=\Z[c_s,\dots,c_{2s}]$,
+passing to $\Q$ and comparing coefficients of $z^{2s}$ in
+$\log(1+c_s z^s+\cdots+c_{2s}z^{2s})=\sum_{k\ge 1}\frac{(-1)^{k-1}}{k}s_k z^k$
+gives $-\frac{1}{2s}s_{2s}=c_{2s}-\frac{1}{2}c_s^2$, hence
+$s_{2s}=s(c_s^2-2c_{2s})$; since $\Z[c_s,\dots,c_{2s}]$ is torsion-free,
+this integral identity also holds after pullback to $\widetilde H^{4s,2s}(X_s;\Z)$.
+\end{proof}
+
+\begin{proposition}\label{prop:stable}
+For $n\ge 5$, let
+\[
+ s=\left\lfloor\frac{n-1}{2}\right\rfloor,\qquad
+ q=n-s=\left\lfloor\frac n2\right\rfloor+1,\qquad
+ R=\frac{(n-1)!}{(2s)!}.
+\]
+There exists a stable map $b\colon\mathrm{kgl}\to\Sigma^{2s,s}\mathrm H\Z$
+such that the pullback of $2\Sigma^{2q,q}b\colon f_q\mathrm{KGL}\to\Sigma^{2n,n}\mathrm H\Z$
+along $\varepsilon_q$ is $c_n|_{X_q}\in\widetilde H^{2n,n}(X_q;\Z)$.
+Moreover, $b$ is uniquely determined by requiring that the
+pullback of $\Sigma^{2s,s}b$ along $\varepsilon_s$ be the integral class
+\begin{equation}\label{eq:divided-class}
+ (-1)^{n-1}R\left(
+   \frac{s((s-1)!)^2}{2}
+       (\Omega^\infty\Sigma^{2s,s}e)^2-s c_{2s}\right)
+ \quad\text{in }\widetilde H^{4s,2s}(X_s;\Z),
+\end{equation}
+where $s((s-1)!)^2/2\in\Z$ because $s\ge 2$.
+\end{proposition}
+\begin{proof}
+Note that $s\ge 2$, $q\ge 3$, and $n<2q$. By
+Proposition~\ref{lem:general-counit} with $j=q$ and $a=n$, $c_n|_{X_q}$
+lifts to a unique stable map $f_q\mathrm{KGL}\to\Sigma^{2n,n}\mathrm H\Z$;
+desuspending by $\Sigma^{2q,q}$ gives a map
+$a\colon\mathrm{kgl}\to\Sigma^{2s,s}\mathrm H\Z$.
+
+Let $t=q-s\in\{1,2\}$, so $n-t=2s$. Under
+$\Sigma^{2t,t}f_s\mathrm{KGL}\simeq f_q\mathrm{KGL}$, the adjoint of the
+shifted counit gives a map $\Sigma^{2t,t}X_s\to X_q$ classifying external
+product with $t$ Bott bundles on $(\mathbb P^1)^t$. By
+Lemma~\ref{lem:bott-chern}, desuspending the pullback of $c_n|_{X_q}$ along this map
+by $S^{2t,t}$ shows that $\rho_{s,2s}(\Sigma^{2s,s}a)=(-1)^{n-1}R s_{2s}$
+on $X_s$. Substituting $s_{2s}=s(c_s^2-2c_{2s})$ and \eqref{eq:lowest-chern}
+from Lemma~\ref{lem:cover-newton} expresses $\rho_{s,2s}(\Sigma^{2s,s}a)$
+as $2$ times the class \eqref{eq:divided-class}, which is integral
+because $s((s-1)!)^2/2=1$ for $s=2$ and $2\mid(s-1)!$ for $s\ge 3$.
+
+By Proposition~\ref{lem:general-counit} at $j=s\ge 2$ and $a=2s$
+($R=\Z$), torsion-freeness of $\operatorname{coker}(\rho_{s,2s})$ implies
+that \eqref{eq:divided-class} lifts to a unique stable map
+$\Sigma^{2s,s}b\colon f_s\mathrm{KGL}\to\Sigma^{4s,2s}\mathrm H\Z$, and
+injectivity of $\rho_{s,2s}$ forces $\Sigma^{2s,s}(a-2b)=0$. Hence
+$a=2b$, and $2\Sigma^{2q,q}b=\Sigma^{2q,q}a$ represents $c_n|_{X_q}$.
+\end{proof}
+
+\begin{remark}\label{rem:stable-divisor}
+Let $D_n=sR\,\gcd(2,((s-1)!)^2)$ and $e_s=\Omega^\infty\Sigma^{2s,s}e$.
+For the stable map $a=2b$ in the proof of Proposition~\ref{prop:stable},
+\eqref{eq:divided-class} gives
+\[
+ \rho_{s,2s}(\Sigma^{2s,s}a)
+   =(-1)^{n-1}sR\bigl(((s-1)!)^2 e_s^2-2c_{2s}\bigr).
+\]
+Both coefficients are multiples of $D_n$. Dividing them gives an
+integral class on $X_s$. Since $\operatorname{coker}(\rho_{s,2s})$ is
+torsion-free, this class lifts to $\Sigma^{2s,s}a'$ for a stable map
+$a'\colon\mathrm{kgl}\to\Sigma^{2s,s}\mathrm H\Z$. Injectivity gives
+$a=D_n a'$. Thus $D_n\Sigma^{2q,q}a'$ represents $c_n|_{X_q}$.
+For $n=6$ we have $s=2$, $R=5$, and $D_6=10$.
+\end{remark}
+
+\begin{corollary}\label{cor:moore-b}
+For every $m\ge 2$ and every $z\in\pi_{2s,0}(f_s\mathrm{KGL}/m)(F)$,
+\[
+ (\Sigma^{2s,s}b)_*(z)=(-1)^n sR\,g_{2s,m}^{-1}\bigl(c_{2s,2s}(\bar z)\bigr)
+                       \quad\text{in }\KM_{2s}(F)/m,
+\]
+where $\bar z\in K_{2s}(F;\Z/m)$ is the image of $z$.
+\end{corollary}
+\begin{proof}
+Represent $z$ by a pointed map $f\colon P^{2s}(m)\to X_s$ via
+Lemma~\ref{lem:moore-duality}. Since $2s\ge 4$, $P^{2s}(m)$ is a
+simplicial suspension, so cup products of positive-degree reduced classes
+on $P^{2s}(m)$ vanish; in particular,
+$f^*((\Omega^\infty\Sigma^{2s,s}e)^2)=0$. Thus $f^*$ annihilates the
+first term of \eqref{eq:divided-class}, and Lemma~\ref{lem:moore-evaluation}
+identifies $f^*c_{2s}$ with $g_{2s,m}^{-1}(c_{2s,2s}(\bar z))$.
+\end{proof}
+
+\begin{remark}\label{rem:chern-character}
+Write $N=(n-1)!$. On the product of $n$ Bott classes,
+Lemma~\ref{lem:bott-chern} gives the coefficient $(-1)^{n-1}N$.
+The rational Chern character $\operatorname{ch}_s$ takes value $1$ on
+the $s$-fold Bott class. By rational rigidity
+\cite[Lemmas~3.2--3.3]{Navarro} and $a=2b$, we obtain
+\[
+ b_{\Q}=(-1)^{n-1}\frac{N}{2}\operatorname{ch}_s.
+\]
+Navarro and Navarro \cite[Theorems~1.2 and~3.22]{Navarro} identify the
+image of $[\mathrm{kgl},\Sigma^{2s,s}\mathrm H\Z]$ under rationalization
+with $\Z\cdot T_s\operatorname{ch}_s$, where
+$T_s=\prod_p p^{\lfloor s/(p-1)\rfloor}$ is the $s$th Todd number.
+In particular every stable divisor of $a$ divides $N/T_s$. Together with
+Remark~\ref{rem:stable-divisor}, this gives the greatest stable divisor in two cases,
+$2$ for $n=5$ and $10$ for $n=6$.
+In weight $n$ the normalized integral character has coefficient
+$\pm T_n/(n-1)!$ on $c_n$ on positive simplicial suspensions
+\cite[Lemma~3.20]{Navarro} (for
+instance, $T_6/5!=504$ vanishes modulo $8$). Passing to the effective
+cover $f_q\mathrm{KGL}$ lowers the weight from $n$ to $s$, where for
+$s=\lfloor(n-1)/2\rfloor\ge 2$ one has
+\begin{equation}\label{eq:todd-factorial}
+                 T_s\;\Big|\;\frac{(2s)!}{2}
+                     \;\Big|\;\frac{(n-1)!}{2}:
+\end{equation}
+indeed, $v_p((2s)!/2)\ge\lfloor 2s/p\rfloor\ge\lfloor s/(p-1)\rfloor$ for
+odd $p$, and $v_2((2s)!/2)\ge s+\lfloor s/2\rfloor-1\ge s=v_2(T_s)$ for
+$s\ge 2$. When $n=5$ ($s=2$), $(n-1)!/2=12=T_2$, so $b$ realizes the
+minimal stable integral multiple $\pm 12\operatorname{ch}_2$. By slice
+orthogonality, $b$ also factors uniquely through the slice truncation
+$W_s=\operatorname{cofib}(f_{s+1}\mathrm{KGL}\to\mathrm{kgl})$ of
+\cite[Lemmas~3.2--3.3]{Navarro}, acting on the $s$th slice
+$\Sigma^{2s,s}\mathrm H\Z$ as multiplication by $\pm(n-1)!/2$.
+\end{remark}
+
+Finally, we record the compatibility of stable operations on
+$f_j\mathrm{KGL}$ with finite \'etale transfers and multiplication by
+unit classes.
+
+\begin{lemma}\label{lem:actions}
+Let $L/F$ be a finite extension of fields of characteristic zero.
+\begin{enumerate}
+\item Stable operations on $f_j\mathrm{KGL}$ and their reductions modulo
+$m$ commute with additive finite \'etale transfer. On $\mathrm{KGL}/m$
+this is Quillen's transfer. In bidegree $(n,n)$, on
+$H^{n,n}(-;\Z/m)=\KM_n(-)/m$, it is the Milnor norm, which corresponds
+under $g_{n,m}$ to Galois corestriction.
+\item Every unit $v\in L^\times$ lifts canonically to a class in
+$\pi_{1,0}(f_1\mathrm{KGL})(L)$ represented by
+$S^{1,0}\xrightarrow{\Sigma v}S^{2,1}\xrightarrow{\Sigma^{2,1}\mathbf 1}\Sigma^{2,1}\mathrm{kgl}=f_1\mathrm{KGL}$,
+whose image in $\KQ_1(L)$ is $[v]$ (up to universal sign). Under
+$f_j\mathrm{KGL}\simeq\Sigma^{2j,j}\mathrm{kgl}$, module multiplication by
+this lift carries $f_j\mathrm{KGL}$ to $f_{j+1}\mathrm{KGL}$ via smash
+product with $\Sigma v\colon S^{1,0}\to S^{2,1}$, and on $\mathrm H\Z$
+that sphere map acts as multiplication by $\{v\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For the finite \'etale morphism $p\colon\operatorname{Spec}L\to\operatorname{Spec}F$,
+$p^*$ commutes with $f_j$ because $p_\sharp$ preserves $j$-effective
+generators. Ambidexterity $p_\sharp\simeq p_*$ yields a stable transfer
+$\mathbf 1_F\to\Sigma^\infty_+(\operatorname{Spec}L)$ in $\mathrm{SH}(F)$
+\cite[\S\S4 and~7]{BH}. Precomposition with this transfer commutes with
+postcomposition by any stable operation. For $\mathrm H\Z/m$ the finite
+correspondence induces the field norm on $H^{n,n}(-;\Z/m)$ and the
+trace in \'etale cohomology under the cycle map
+\cite{GeisserLevineEt,BK}. The trace sums the geometric fibers, so under
+Shapiro's isomorphism it induces Galois corestriction.
+On $\mathrm{KGL}$ the Gysin map is Quillen
+pushforward \cite[Example~3.3.4(3)]{Deglise}, and for $p$ finite \'etale
+it agrees with the stable transfer
+\cite[\S4.2]{DJK}, \cite[Corollary~3.24]{JP}. In the model of the
+Nisnevich-local $K$-theory space via framed correspondences and perfect
+complexes \cite[\S5 and proof of Proposition~6.2]{Hilbert}, pushforward
+of perfect complexes induces the same finite \'etale transfer at the space
+level, so applying $[P^n(m),-]_*$ identifies it with
+$\operatorname{Tr}_{L/F}$ on all of $K_n(L;\Z/m)$.
+
+(2) Viewing $v\in L^\times$ as a pointed map $S^0\to\Gm$ and suspending
+by $\sph^1$ gives $\Sigma v\colon S^{1,0}\to S^{2,1}$; composing with
+$S^{2,1}\to\Sigma^{2,1}\mathrm{kgl}=f_1\mathrm{KGL}$ produces a class in
+$\pi_{1,0}(f_1\mathrm{KGL})(L)$ with image $v\in H^{1,1}(L;\Z)=L^\times$
+on the first slice $\Sigma^{2,1}\mathrm H\Z$. Because
+$f_2\mathrm{KGL}\simeq\Sigma^{4,2}\mathrm{kgl}$ is $(4-2)=2$-connective
+in the homotopy $t$-structure, its $\pi_{1,0}$ and $\pi_{0,0}$ vanish, so
+the first slice map on $\pi_{1,0}(f_1\mathrm{KGL})(L)$ is an isomorphism;
+likewise $f_1\mathrm{KGL}\to\mathrm{kgl}$ is an isomorphism on $\pi_{1,0}$
+since $H^{-1,0}(L;\Z)=H^{-2,0}(L;\Z)=0$. In the Grassmannian model
+of $\mathrm{BGL}$ \cite[\S4, Proposition~3.7]{MV}, the determinant line
+generates the stable Picard group. Thus $\widetilde H^{2,1}(\mathrm{BGL};\Z)=\Z c_1$.
+Both $c_1$ and the first slice evaluate to $1$ on the Bott bundle, so
+the first slice map on $\KQ_1(L)$ agrees with the determinant.
+Since $\mathrm{kgl}$ is a ring spectrum, multiplying by this
+lift from $f_j\mathrm{KGL}$ to $f_{j+1}\mathrm{KGL}$ is smash product
+with $\Sigma v$, which commutes with $\Sigma^{2,1}$-suspended operations
+and acts on $\mathrm H\Z$ as multiplication by $\{v\}$.
+\end{proof}
+
+We now evaluate the operation $b$ of Proposition~\ref{prop:stable}
+over $F(i)$ and descend to $F$ by the norm. Here $t=q-s\in\{1,2\}$. We use the same notation for the pullback
+of $b$ to any extension $L/F$. Effective covers commute with smooth
+base change and hence with field extension in characteristic zero by
+continuity \cite[\S2.1.5]{ABH}. The pullback of the integral class \eqref{eq:divided-class}
+has the same formula over $L$, so uniqueness in Proposition~\ref{prop:stable} identifies the two
+constructions of $b$ over $L$. For $m\ge 2$ we evaluate $(\Sigma^{2q,q}b)_*$
+on the image of $\pi_{n,0}(f_q\mathrm{KGL}/m)(L)$ in $K_n(L;\Z/m)$
+using the unique lift of Lemma~\ref{lem:general-lift}.
+When $i=\sqrt{-1}\in L$ and $m=2^r$ ($r\ge 2$), the cyclotomic character
+on $\mu_m$ has values in $1+4\Z/2^r$ and therefore omits $-1\bmod m$.
+Thus Kahn's isomorphism $B_L^n$ of \eqref{eq:kahn-iso} and
+Lemma~\ref{lem:canonical-generators} apply over $L$ and all its
+extensions.
+
+\begin{lemma}\label{lem:kahn-cover}
+Let $L/F$ be an extension containing $i=\sqrt{-1}$, and let $m=2^r$ with
+$r\ge 2$. Then
+\begin{equation}\label{eq:cover-image}
+ \im\bigl(\pi_{n,0}(f_q\mathrm{KGL}/m)(L)\to K_n(L;\Z/m)\bigr)
+ =B_L^n\left(\bigoplus_{q\le w\le n}
+                         H^{2w-n}(L,\mu_m^{\otimes w})\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Recall that $H^{2w-n}(L,\mu_m^{\otimes w})=0$ for $w<\lceil n/2\rceil$.
+If $n$ is odd, there are no nonzero summands with $w<q$. If $n=2k$
+($q=k+1$), the only possibly nonzero summand with $w<q$ is
+$H^0(L,\mu_m^{\otimes k})$ ($w=k$), which injects into
+$H^0(\overline L,\mu_m^{\otimes k})$. On the other hand,
+$\pi_{2k,0}(f_{k+1}\mathrm{KGL}/m)(\overline L)=0$, because
+$f_{2k+1}\mathrm{KGL}/m$ is $(2k+1)$-connective and each intermediate
+slice $\Sigma^{2j,j}\mathrm H\Z/m$ ($k+1\le j\le 2k$) contributes
+$H^{2j-2k,j}(\overline L;\Z/m)=0$. By naturality of $B^n$, the image of
+$\pi_{n,0}(f_q\mathrm{KGL}/m)(L)$ has zero weight-$k$ component, giving the
+left-to-right inclusion in \eqref{eq:cover-image}.
+
+Conversely, fix $q\le w\le n$, set $a=n-w$, $d=2w-n$, $L'=L(\mu_m^{\otimes a})$,
+and consider Kahn's weight-$w$ generator
+$\operatorname{Tr}_{L'/L}([u_1]\cdots[u_d]C_a)$ from
+\eqref{eq:kahngenerator}. For $0\le j<a$, the slice groups
+$H^{2j-2a,j}(L';\Z/m)$ and $H^{2j-2a-1,j}(L';\Z/m)$ vanish in negative
+degree, so $C_a$ lifts uniquely to $\widetilde C_a\in\pi_{2a,0}(f_a\mathrm{KGL}/m)(L')$.
+Multiplying by the $d$ lifted units of Lemma~\ref{lem:actions}(2) lifts
+$[u_1]\cdots[u_d]C_a$ to $\pi_{n,0}(f_{a+d}\mathrm{KGL}/m)(L')=\pi_{n,0}(f_w\mathrm{KGL}/m)(L')$;
+mapping to $f_q\mathrm{KGL}/m$ ($w\ge q$) and applying the additive
+transfer of Lemma~\ref{lem:actions}(1) lifts the generator to
+$\pi_{n,0}(f_q\mathrm{KGL}/m)(L)$.
+\end{proof}
+
+\begin{proposition}\label{lem:topcoordinate}
+Let $L/F$ be an extension containing $i=\sqrt{-1}$, and let $m=2^r$ with
+$r\ge 2$. On the subgroup \eqref{eq:cover-image} of $K_n(L;\Z/m)$,
+\begin{equation}\label{eq:b-kahn}
+ (\Sigma^{2q,q}b)_*
+    =\pm\frac{(n-1)!}{2}\,b_{L,m}
+    =\pm\frac{(n-1)!}{2}\,g_{n,m}^{-1}\circ\operatorname{pr}_n\circ(B_L^n)^{-1},
+\end{equation}
+where the sign depends only on $n$ and the orientation conventions.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:kahn-cover}, it suffices to evaluate $(\Sigma^{2q,q}b)_*$
+on a weight-$w$ generator $\operatorname{Tr}_{L'/L}(\mu_d(z)\cdot C_a)$
+with $q\le w\le n$ and $z=\{u_1,\dots,u_d\}\in\KM_d(L')$. Since $w\ge q$,
+we have $d=2w-n\ge 2q-n=t$ and $w-t\ge q-t=s$. Factor off the first $t$
+units $u_1,\dots,u_t$: the remaining product
+$y_{\mathrm{rem}}=[u_{t+1}]\cdots[u_d]C_a$ has degree $2a+d-t=2s$ and
+lifts via Lemma~\ref{lem:actions}(2) to $f_{w-t}\mathrm{KGL}/m$, which
+maps to $f_s\mathrm{KGL}/m$. Because $f_w\mathrm{KGL}\to f_q\mathrm{KGL}$
+is the $\Sigma^{2t,t}$-suspension of $f_{w-t}\mathrm{KGL}\to f_s\mathrm{KGL}$,
+Lemma~\ref{lem:actions} and Corollary~\ref{cor:moore-b} yield
+\[
+ (\Sigma^{2q,q}b)_*\bigl(\operatorname{Tr}_{L'/L}(\mu_d(z)\cdot C_a)\bigr)
+ =(-1)^n sR\,N_{L'/L}\Bigl(\{u_1,\dots,u_t\}\cdot g_{2s,m}^{-1}
+             \bigl(c_{2s,2s}(y_{\mathrm{rem}})\bigr)\Bigr).
+\]
+By multiplicativity of Kahn's map, $y_{\mathrm{rem}}$ lies purely in
+weight $w-t=2s-a$ of $K_{2s}(L';\Z/m)$ ($2s\ge 4$). Applying
+Theorem~\ref{thm:coordinate-chern} in degree $2s$ over $L'$:
+\begin{itemize}
+\item If $a\ge 1$ ($w<n$), the weight-$2s$ component of $y_{\mathrm{rem}}$
+is zero, so $c_{2s,2s}(y_{\mathrm{rem}})=0$.
+\item If $a=0$ ($w=n$, $L'=L$), $y_{\mathrm{rem}}=[u_{t+1}]\cdots[u_n]$
+has $g_{2s,m}^{-1}(c_{2s,2s}(y_{\mathrm{rem}}))=(-1)^{2s-1}(2s-1)!\{u_{t+1},\dots,u_n\}
+=-(2s-1)!\{u_{t+1},\dots,u_n\}$.
+\end{itemize}
+Since $sR(2s-1)!=\frac{(n-1)!}{(2s)!}\cdot s(2s-1)!=\frac{(n-1)!}{2}$,
+this multiplies $\{u_1,\dots,u_n\}=z\bmod m$ by $\pm\frac{(n-1)!}{2}$
+across the weight-$n$ summand, giving \eqref{eq:b-kahn} up to a sign
+depending only on $n$ and the orientations.
+\end{proof}
+
+\begin{lemma}\label{lem:invariant-norm}
+Suppose $i\notin F$ and let $E=F(i)$. Let $m$ be even, and let
+$z\in\KM_n(E)/m$ be invariant under $\operatorname{Gal}(E/F)$. Then every
+integral lift $z_0\in\KM_n(E)$ of $z$ satisfies
+\[
+ N_{E/F}(z_0)\in 2\KM_n(F)+\{-1\}\cdot\KM_{n-1}(F).
+\]
+Consequently, if $4\mid N$ and $m\mid N$, then $(N/2)N_{E/F}(z)=0$ in
+$\KM_n(F)/m$.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ generate $\operatorname{Gal}(E/F)$. Since
+$\sigma(z_0)\equiv z_0\pmod m$ and $2\mid m$, we have
+\[
+ \res_{E/F}\bigl(N_{E/F}(z_0)\bigr)=z_0+\sigma(z_0)\equiv 2z_0\equiv 0\pmod 2
+ \quad\text{in }\KM_n(E)/2.
+\]
+Under the mod-$2$ norm-residue isomorphism $\KM_*(F)/2\cong H^*(F,\mathbb F_2)$,
+the long exact Galois cohomology sequence attached to
+$0\to\mathbb F_2\to\mathbb F_2[\operatorname{Gal}(E/F)]\to\mathbb F_2\to 0$
+has connecting homomorphism given by cup product with the quadratic
+character $(-1)\in H^1(F,\mathbb F_2)$ of $E/F$, and next map
+$\res_{E/F}$ by Shapiro's lemma. Exactness identifies
+$\ker\bigl(\res_{E/F}\colon\KM_n(F)/2\to\KM_n(E)/2\bigr)$ with
+$\{-1\}\cdot(\KM_{n-1}(F)/2)$, so $N_{E/F}(z_0)=2v+\{-1\}w$ for some
+$v\in\KM_n(F)$ and $w\in\KM_{n-1}(F)$. When $4\mid N$ and $m\mid N$, the
+integer $N/2$ is even and $2\{-1\}=\{(-1)^2\}=0$ in $\KM_1(F)$, giving
+\[
+ \frac N2 N_{E/F}(z_0)=\frac N2(2v)+\frac{N}{4}(2\{-1\})w=Nv\equiv 0\pmod m.
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:descent}
+For every field $F$ of characteristic zero and every $n\ge 5$,
+\[
+ \psi_n\bigl(\KQ_n(F)\bigr)\subseteq 2^{v_2((n-1)!)}\KM_n(F).
+\]
+\end{theorem}
+\begin{proof}
+Let $N=(n-1)!$ and $m=2^{v_2(N)}$. Since $n\ge 5$, we have $24\mid N$, so
+$8\mid m$ and $4\mid N$. Given $x\in\KQ_n(F)$, lift $r_m(x)$ uniquely to
+$\tilde x\in\pi_{n,0}(f_q\mathrm{KGL}/m)(F)$ by Lemma~\ref{lem:general-lift},
+and set $u=(\Sigma^{2q,q}b)_*(\tilde x)\in\KM_n(F)/m$. Since
+$2\Sigma^{2q,q}b$ represents $c_n|_{X_q}$ (Proposition~\ref{prop:stable}),
+Lemma~\ref{lem:compare} gives
+\begin{equation}\label{eq:psi-2u}
+ \psi_n(x)\bmod m=\pm 2u\quad\text{in }\KM_n(F)/m.
+\end{equation}
+
+Set $E=F(i)$ and $z=b_{E,m}(r_m(x|_E))\in\KM_n(E)/m$. If $i\in F$, then
+$E=F$ and Proposition~\ref{lem:topcoordinate} gives $u=\pm(N/2)z$, so
+$2u=\pm Nz=0$ in $\KM_n(F)/m$.
+
+Suppose $i\notin F$, and let $\sigma$ generate $\operatorname{Gal}(E/F)$.
+Kahn's isomorphism $B_A^n$ is functorial on the category of
+nonexceptional semi-local $\Z[1/2]$-algebras, in which no choice of
+$\sqrt{-1}$ is fixed \cite[Theorem~1(a) and Proposition~2.1]{Kahn}; hence
+$B_E^n$ commutes with the ring automorphism $\sigma\colon E\to E$. Since
+$\sigma(x|_E)=x|_E$, it follows that $\sigma(z)=z$ in $\KM_n(E)/m$.
+Restricting $u$ to $E$ and applying Proposition~\ref{lem:topcoordinate}
+gives $\res_{E/F}(u)=\pm(N/2)z$; applying $N_{E/F}$ then yields
+\begin{equation}\label{eq:2u-norm}
+ 2u=N_{E/F}\bigl(\res_{E/F}(u)\bigr)=\pm\frac N2 N_{E/F}(z)
+ \quad\text{in }\KM_n(F)/m.
+\end{equation}
+By Lemma~\ref{lem:invariant-norm}, $(N/2)N_{E/F}(z)=0$ in $\KM_n(F)/m$,
+so $2u=0$ and $\psi_n(x)\in m\KM_n(F)$ by \eqref{eq:psi-2u}.
+\end{proof}
+
+\begin{remark}\label{rem:six-ambiguity}
+In degrees $n=5$ and $n=6$, we have $s=2$ and $X_s=X_2=\mathrm{BSL}$.
+For $n=5$ ($q=3$, $R=1$), the class \eqref{eq:divided-class}
+is $(\Omega^\infty\Sigma^{4,2}e)^2-2c_4=c_2^2-2c_4$, evaluating over
+$F(i)$ with coefficient $2\cdot 3!=12$ and yielding $4!=24$ after
+doubling or quadratic norm descent. For $n=6$ ($q=4$, $R=5$), the class
+\eqref{eq:divided-class} is $-5(c_2^2-2c_4)$; on $P^4(8)$ the square $c_2^2$
+vanishes, leaving $10c_{4,4}$, which multiplies $3!=6$ on the weight-$4$
+summand to give coefficient $60$ over $F(i)$. When $i\notin F$,
+\eqref{eq:2u-norm} gives
+$\psi_6(x)\equiv\pm 60(2v+\{-1\}w)=\pm 120v\equiv 0\pmod 8$, while
+Theorem~\ref{thm:good} gives divisibility by $3$ and $5$, yielding
+$120\mid\psi_6(x)$.
+
+One cannot deduce $8\mid\psi_6(x)$ over $F$ from $4\mid\psi_6(x)$ over
+$F$ and $8\mid\psi_6(x|_{F(i)})$ over $F(i)$ alone: the argument uses
+the class $u\in\KM_6(F)/8$ defined over $F$ with
+$\psi_6(x)\equiv\pm 2u\pmod 8$. Indeed, take $F=\Q(t_1,\dots,t_5)$ and
+consider
+$y=\{16,t_1,\dots,t_5\}=4\{2,t_1,\dots,t_5\}\in 4\KM_6(F)$. Because
+$(1+i)^8=16$, we have $y|_{F(i)}=8\{1+i,t_1,\dots,t_5\}\in 8\KM_6(F(i))$
+(and similarly $y$ becomes $8$-divisible over $F(\sqrt{2})$ and
+$F(\sqrt{-2})$ since $(\sqrt{\pm 2})^8=16$). Yet taking five successive
+tame residues along $t_5,\dots,t_1$ maps $\KM_6(F)\to\KM_1(\Q)=\Q^\times$
+and sends $y$ to $16$ or $16^{-1}$, depending on the residue convention.
+Its $2$-adic valuation is $4$ or $-4$, so $y\notin 8\KM_6(F)$.
+More generally, for any $a\ge 3$ and $n\ge 2$,
+let $F=\Q(t_1,\dots,t_{n-1})$. The class
+$2^{a-1}\{2,t_1,\dots,t_{n-1}\}$ lies in $2^{a-1}\KM_n(F)$ and
+restricts into $2^a\KM_n(F(i))$ by $(1+i)^{2^a}=2^{2^{a-1}}$.
+Its iterated residue has valuation $\pm 2^{a-1}$ over $\Q$.
+When $n\ge 5$ and $a=v_2((n-1)!)$, \eqref{eq:2u-norm} and
+Lemma~\ref{lem:invariant-norm} exclude this possibility for $\psi_n(x)$.
+\end{remark}
+
+\section{Proof of the main theorem}\label{sec:allchar}
+\begin{corollary}\label{cor:zero}
+Theorem~\ref{thm:main} holds in characteristic zero for every $n\ge 1$.
+\end{corollary}
+\begin{proof}
+For $n=1,2$, \eqref{eq:factorial} is the identity. Let $n\ge 3$, set
+$M=\KM_n(F)$ and $N=(n-1)!$, and take $x\in\KQ_n(F)$. For every odd prime
+$\ell\mid N$, Theorem~\ref{thm:good} gives $\psi_n(x)\in\ell^{v_\ell(N)}M$.
+At $\ell=2$, if $n=3$ or $n=4$ then $v_2(N)=1$ and
+Theorem~\ref{thm:div-two} gives $\psi_n(x)\in 2M$, while if $n\ge 5$ then
+Theorem~\ref{thm:descent} gives $\psi_n(x)\in 2^{v_2(N)}M$. By the
+Chinese remainder isomorphism
+$M/NM\cong\bigoplus_{\ell\mid N}M/\ell^{v_\ell(N)}M$, we obtain
+$\psi_n(x)\in NM$, and Proposition~\ref{prop:units} gives the reverse
+inclusion $NM\subseteq\im(\psi_n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:frobenius-two}
+Every field $F$ of odd positive characteristic is nonexceptional at two.
+\end{lemma}
+\begin{proof}
+Let $p=\operatorname{char}F\ge 3$. Every $2$-power root of unity in
+$F_{\mathrm{sep}}$ lies in $\overline{\mathbb F}_p$, so $\chi_2(G_F)$ is
+contained in
+$\chi_2\bigl(\operatorname{Gal}(\overline{\mathbb F}_p/\mathbb F_p)\bigr)\subseteq\Z_2^\times$.
+Because $\operatorname{Gal}(\overline{\mathbb F}_p/\mathbb F_p)$ is
+topologically generated by the $p$-power Frobenius and $\Z_2^\times$ is a
+pro-$2$ group, that image is the closed subgroup
+$\overline{\langle p\rangle}\subseteq\Z_2^\times$. Since $p\ge 3$, no
+positive integer power of $p$ equals $1$ in $\Z_2$, so the procyclic
+pro-$2$ group $\overline{\langle p\rangle}$ is infinite, hence isomorphic
+to $\Z_2$ and torsion-free; in particular, $-1\notin\chi_2(G_F)$.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+Theorem~\ref{thm:main} holds in positive characteristic for every $n\ge 1$.
+\end{corollary}
+\begin{proof}
+Let $p=\operatorname{char}F>0$. Equation~\eqref{eq:factorial} settles
+$n=1,2$, so assume $n\ge 3$. By Geisser and Levine
+\cite[Theorem~8.1]{GeisserLevine}, all Quillen $K$-groups of $F$ are
+$p$-torsion-free, and $\mu_n$ induces an isomorphism
+$\KM_n(F)/p^r\xrightarrow{\sim}\KQ_n(F)/p^r=K_n(F;\Z/p^r)$ for every
+$r\ge 1$. Hence $\KQ_n(F)=\im(\mu_n)+p^r\KQ_n(F)$; taking
+$r\ge v_p((n-1)!)$ and applying $\psi_n$ and \eqref{eq:factorial} yields
+$\psi_n(\KQ_n(F))\subseteq p^{v_p((n-1)!)}\KM_n(F)$.
+
+For every odd prime $\ell\ne p$, Theorem~\ref{thm:good} gives
+$\psi_n(\KQ_n(F))\subseteq\ell^{v_\ell((n-1)!)}\KM_n(F)$. When $p$ is odd
+and $\ell=2$, Lemma~\ref{lem:frobenius-two} and Theorem~\ref{thm:good}
+give the $2$-primary divisibility as well. The Chinese remainder
+theorem and \eqref{eq:factorial} complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Corollary~\ref{cor:zero} and Corollary~\ref{cor:positive}.
+\end{proof}
+
+\section{Local rings and homotopy sheaves of \texorpdfstring{\textup{BSL}{\boldmath$_m$}}{BSL\_m}}\label{sec:unstable}
+Let $k$ be an infinite perfect field. Following Asok, Fasel, and Williams
+\cite[\S2.1 and Theorem~2.18]{AFW}, let $\mathbf K_n^{\mathrm Q}$ and
+$\mathbf K_n^{\mathrm M}$ denote the unramified Quillen and Milnor
+$K$-theory sheaves on $\mathrm{Sm}_k$, and set
+$\mathbf S_n=\operatorname{coker}(\psi_n\colon\mathbf K_n^{\mathrm Q}\to\mathbf K_n^{\mathrm M})$.
+An isomorphism of strictly $\A^1$-invariant sheaves can be detected on
+finitely generated field extensions $F/k$. Over each such $F$, evaluation
+of the cokernel is exact, since a Nisnevich cover of a field has a
+section. Theorem~\ref{thm:main} thus identifies $\mathbf S_n(F)$ with
+$\KM_n(F)/(n-1)!$ via the canonical epimorphism.
+
+\begin{corollary}\label{cor:sheaf-local}
+Over any infinite perfect field $k$, the canonical epimorphism of
+strictly $\A^1$-invariant sheaves is an isomorphism
+\begin{equation}\label{eq:sheaf}
+              \mathbf K_n^{\mathrm M}/(n-1)!
+                    \xrightarrow{\ \sim\ }\mathbf S_n
+                    \qquad(n\ge 2).
+\end{equation}
+Consequently, for every essentially smooth local $k$-algebra $R$ and
+every $n\ge 1$,
+\[
+ \im\bigl(\psi_n\colon\KQ_n(R)\longrightarrow\KM_n(R)\bigr)
+ =(n-1)!\KM_n(R).
+\]
+\end{corollary}
+\begin{proof}
+For $n\ge 2$, evaluate \eqref{eq:sheaf} at $R$ and apply
+\cite[Theorem~2.18(2)]{AFW}. For $n=1$, $\psi_1$ is the identity on
+$R^\times$.
+\end{proof}
+
+Assume now that $\operatorname{char}k\ne 2$. Geometrically, $\mathbf S_n$
+measures obstructions to stabilizing vector bundles: for $n\ge 3$, the
+$\A^1$-fiber sequence
+\[
+ \A^n\setminus 0\longrightarrow\mathrm{BGL}_{n-1}
+            \longrightarrow\mathrm{BGL}_n
+\]
+induces a connecting morphism
+$\pi_n^{\A^1}(\mathrm{BGL}_n)\to\pi_{n-1}^{\A^1}(\A^n\setminus 0)=\mathbf K_n^{\mathrm{MW}}$
+into the unramified Milnor--Witt $K$-theory sheaf, whose composite with
+$\mathbf K_n^{\mathrm{MW}}\to\mathbf K_n^{\mathrm M}$ factors through
+$\mathbf K_n^{\mathrm Q}$ as $\psi_n$ \cite[Theorem~2.18]{AFW}. Earlier,
+Asok and Fasel proved that $\mathbf K_n^{\mathrm M}/(n-1)!\twoheadrightarrow\mathbf S_n$
+becomes an isomorphism after $r$-fold $\Gm$-contraction for $r\ge n-2$
+\cite[Corollary~3.11]{AFSpheres}, which sufficed to classify oriented
+rank-$(n-1)$ vector bundles on the split quadric
+$Q_{2n-1}\simeq_{\A^1}\A^n\setminus 0$
+\cite[Theorems~4.8 and~4.10]{AFSpheres}. Substituting the uncontracted
+isomorphism \eqref{eq:sheaf} into \cite[Theorem~3.14]{AFSpheres}
+determines the stabilization kernels in the first non-stable
+$\A^1$-homotopy sheaves of $\mathrm{BSL}_d$:
+
+\begin{corollary}\label{cor:first-unstable}
+Over an infinite perfect field $k$ with $\operatorname{char}k\ne 2$, for
+every $m\ge 1$ there are exact sequences of strictly $\A^1$-invariant
+sheaves
+\[
+ 0\longrightarrow\mathbf K_{2m+2}^{\mathrm M}/(2m+1)!
+ \longrightarrow\pi_{2m+1}^{\A^1}(\mathrm{BSL}_{2m+1})
+ \longrightarrow\mathbf K_{2m+1}^{\mathrm Q}
+ \longrightarrow 0
+\]
+and
+\[
+ 0\longrightarrow\mathbf T_{2m+1}
+ \longrightarrow\pi_{2m}^{\A^1}(\mathrm{BSL}_{2m})
+ \longrightarrow\mathbf K_{2m}^{\mathrm Q}
+ \longrightarrow 0,
+\]
+where
+\[
+ \mathbf T_{2m+1}\cong
+ \bigl(\mathbf K_{2m+1}^{\mathrm M}/(2m)!\bigr)
+ \times_{\mathbf K_{2m+1}^{\mathrm M}/2}
+ \mathbf I^{2m+1}
+\]
+is the fiber product along mod-$2$ reduction and the canonical quotient
+$\mathbf I^{2m+1}\to\mathbf I^{2m+1}/\mathbf I^{2m+2}\cong\mathbf K_{2m+1}^{\mathrm M}/2$
+of powers of the fundamental ideal sheaf $\mathbf I\subseteq\mathbf W$.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem~3.14]{AFSpheres}, the stabilization kernels are
+$\mathbf S_{2m+2}$ in odd rank and
+$\mathbf T_{2m+1}=\mathbf S_{2m+1}\times_{\mathbf K_{2m+1}^{\mathrm M}/2}\mathbf I^{2m+1}$
+in even rank. Substituting \eqref{eq:sheaf} yields both exact sequences.
+\end{proof}
+
+For the adjacent non-stable homotopy sheaves in the $\SL_m$-tower,
+see \cite{LiuYang}.
+
+\section{Comparison with previous methods}\label{sec:methods}
+
+Suslin originally constructed $\psi_n$ from his homological stability
+exact sequence
+\[
+ H_n(\GL_{n-1}(F),\Z)\longrightarrow H_n(\GL_n(F),\Z)
+       \xrightarrow{\ p_n\ }\KM_n(F)\longrightarrow 0
+\]
+and proved the product formula with a unit class
+$\psi_{j+1}(x\cdot[a])=j\,\psi_j(x)\{a\}$ by comparing exterior tensor
+product with block sum on group homology
+\cite[Lemma~4.2 and Corollaries~4.3--4.4]{Suslin}, yielding
+$(n-1)!\KM_n(F)\subseteq\im(\psi_n)$. Proposition~\ref{prop:units}
+recovers this inclusion cohomologically by evaluating $c_n$ on a torus.
+
+For every infinite field $F$, Suslin identifies $\im(\psi_3)$ with the
+kernel of the Pfister form map $\KM_3(F)\to I(F)^3/I(F)^4$
+\cite[Proposition~4.5]{Suslin}. The reverse inclusion in degree three is
+thus equivalent to injectivity of the induced map from $\KM_3(F)/2$.
+Merkurjev and Suslin show that the map
+$(\operatorname{coker}\mu_3)/2\to\KM_3(F)/2$ induced by $\psi_3$ is zero
+\cite[proof of Proposition~11.10]{MS}. In characteristic zero,
+Theorem~\ref{thm:div-two} obtains $2\mid\psi_3(x)$ directly on
+$X_2=\mathrm{BSL}$ from $\bar c_3=\operatorname{Sq}^2(\bar c_2)$ and the
+Moore-space map $P^3(2)\to P^3(4)$, while in positive characteristic
+Corollary~\ref{cor:positive} obtains it from Geisser--Levine (for $p=2$)
+and Kahn's cyclotomic ascent (for odd $p$).
+
+In any degree, let $N=(n-1)!$. By \eqref{eq:factorial}, reduction of
+$\psi_n$ modulo $N$ induces a homomorphism
+\[
+ (\operatorname{coker}\mu_n)/N\longrightarrow\KM_n(F)/N,
+\]
+whose vanishing is equivalent to $\im(\psi_n)\subseteq N\KM_n(F)$. Once
+the lower-degree cases are known, the product formula shows that this
+homomorphism vanishes on classes divisible by a unit from $\KQ_1(F)$,
+leaving the indecomposable quotient. For $\operatorname{char}F\ne 2$, the
+target $I(F)^n/I(F)^{n+1}$ of the Pfister invariant is $2$-torsion and
+therefore cannot detect odd prime factors such as the factor $3$ in $3!$
+for $n=4$.
+
+In degree four, let $k$ be an infinite field of characteristic different
+from $2$ and $3$, of exponential characteristic $e$. From the fiber
+sequence $\A^4\setminus 0\to\mathrm{BSL}_3\to\mathrm{BSL}_4$, the cokernel
+of the induced morphism $\pi_3^{\A^1}(\SL_4)\to\mathbf K_4^{\mathrm{MW}}$
+is $\mathbf S_4$ \cite[(4.10)]{Rondigs}. R\"ondigs describes the image of
+this morphism by attaching $\Gm\wedge\mathbb P^3$ to $\SL_3$ along
+$\Gm\wedge\mathbb P^2$ \cite[Proposition~4.7]{Rondigs}, and in the proof
+of \cite[Theorem~4.8]{Rondigs} $\mathbb P^1$-stabilization places that
+image in the kernel of the map induced by the top-cell attaching map
+$\gamma_2\colon\A^3\setminus 0\to\mathbb P^2$. Since
+$\pi_{5,3}(\Sigma^\infty\mathbb P^2)(k)[1/e]\cong\Z/12$ is generated by
+$i\circ\nu$ for $i\colon\mathbb P^1\hookrightarrow\mathbb P^2$ and
+$\gamma_2$ stabilizes to $\pm 2(i\circ\nu)$
+\cite[Lemma~3.4 and Remark~3.5]{Rondigs}, Theorem~4.8 of \cite{Rondigs}
+states $\im(\psi_4)=6\KM_4(A)$ for essentially smooth local $k$-algebras
+$A$.
+
+On $M=\KM_4(L)$, however, multiplication by $2$ from $M$ to $M/12M$ has
+kernel $6M+M[2]$, which can strictly contain $6M$: over $L=\mathbb R$,
+the $2$-torsion symbol $\{-1,-1,-1,-1\}$ has nonzero mod-$2$ norm-residue
+class $\rho^4\in H^4(\mathbb R,\mathbb F_2)$ and thus lies in
+$M[2]\setminus 6M$. Deducing $\im(\psi_4)\subseteq 6M$ from stabilization
+alone would therefore still require showing that the image in $M$ maps to
+zero in $(6M+M[2])/6M$. In our proof, when $\operatorname{char}L=0$,
+Theorem~\ref{thm:div-two} gives $\psi_4(y)\in 2M$ and
+Theorem~\ref{thm:good} gives $\psi_4(y)\in 3M$, so
+$\psi_4(y)\in 2M\cap 3M=6M$; Corollary~\ref{cor:positive} covers positive
+characteristic.
+
+In degree five, over a field $k$ of characteristic different from $2$ and
+$3$, Asok, Fasel, and Williams use the identification
+$\SL_4/\mathrm{Sp}_4\cong Q_5\simeq_{\A^1}\A^3\setminus 0$, the fiber
+sequence $\A^3\setminus 0\to\SL_6/\mathrm{Sp}_6\to\A^5\setminus 0$, and
+the simplicial EHP sequence to obtain an exact sequence
+\[
+ \mathbf S_5\longrightarrow
+ \pi_4^{\A^1}\bigl((\mathbb P^1)^{\wedge 3}\bigr)
+ \longrightarrow\mathbf{GW}_4^3\longrightarrow 0
+\]
+that becomes short exact after four $\Gm$-contractions
+\cite[\S3.2 and Proposition~3.16]{AFW}. Because contraction can
+annihilate a nontrivial kernel (for example, the constant sheaf $\Z/2$
+has zero first contraction since $U$ and $U\times\Gm$ have the same
+connected components), proving injectivity before contraction requires a
+further comparison: inverting the exponential characteristic of $k$ (which
+is prime to $24$) and comparing with the first stable motivic stem of
+R\"ondigs, Spitzweck, and {\O}stv{\ae}r gives a composite
+\[
+ \mathbf K_5^{\mathrm M}/24\twoheadrightarrow\mathbf S_5
+                 \longrightarrow\mathbf K_5^{\mathrm M}/24
+\]
+whose fivefold contraction sends the Hopf generator $\nu$ to a generator
+of $\Z/24$ \cite[Lemma~3.17]{AFW}. The composite is therefore
+multiplication by a unit in $\Z/24$, so
+$\mathbf S_5\cong\mathbf K_5^{\mathrm M}/24$ injects before contraction
+\cite[Theorem~3.18(1)]{AFW}, giving $\im(\psi_5)=24\KM_5(A)$ for
+essentially smooth local algebras $A$ over an infinite such field
+\cite[Theorem~3.19]{AFW}.
+
+For $r\ge 4$, the higher suspensions of $\nu$ give injections
+$\mathbf K_{r+2}^{\mathrm M}/24\hookrightarrow\pi_{r+1}^{\A^1}(S^{2r,r})$
+\cite[Theorem~3.18(2)]{AFW}, but identifying $\mathbf S_{r+2}$ would
+require both a comparison map out of that cokernel and invariants beyond
+those annihilated by $24$. Over $L=k(t_1,\dots,t_n)$, iterated tame
+residues map $\alpha=\{t_1,\dots,t_n\}$ to $\pm 1\in\KM_0(k)=\Z$, so
+$\alpha\bmod (n-1)!$ has order $(n-1)!$: already in degree six,
+$24\alpha$ has order $5$ modulo $5!=120$ and maps to zero in every group
+annihilated by $24$, while in degree seven the $2$-primary part of $6!$
+is $16>8$.
+
+On the cohomological side, Kahn computed the scaled operation $n\,c_{n,n}$
+over nonexceptional local $\Z[1/2]$-algebras at $m=2^r$ ($r\ge 2$),
+showing that it vanishes on the lower summands of $B^n$ and acts as
+$(-1)^{n-1}n!$ on the weight-$n$ summand \cite[Proposition~6.2]{Kahn}.
+When $n$ is even, the factor $n$ leaves $n$-torsion undetermined on the
+lower summands; Theorem~\ref{thm:coordinate-chern} removes this factor
+for $n\ge 3$ via Proposition~\ref{lem:transfer}. Over exceptional fields
+such as $\mathbb R$, classes outside $\im(r_m)$ can have nonzero
+unscaled top Chern class even in odd degree: with $\rho$ the Kummer class
+of $-1$ and $\partial\beta=[-1]$, Weibel's mod-$2$ product formula gives
+$c_{3,3}([-1]\beta)=\rho^3\ne 0$
+\cite[Definition~2.7, Theorem~3.3 and Example~3.4]{WeibelC}, where
+$\partial([-1]\beta)$ has symbol $\rho^2\ne 0$ and hence $[-1]\beta$ lies
+outside $\im(r_2\colon\KQ_3(\mathbb R)\to K_3(\mathbb R;\Z/2))$.
+
+Finally, in characteristic zero, Navarro and Navarro identify the image
+of $[\mathrm{kgl},\Sigma^{2s,s}\mathrm H\Z]$ under rationalization as
+$\Z\cdot T_s\operatorname{ch}_s$
+\cite[Theorems~1.2 and~3.22]{Navarro}. For $n\ge 5$ and
+$s=\lfloor(n-1)/2\rfloor$, the divisibility $T_s\mid(n-1)!/2$ in
+\eqref{eq:todd-factorial} implies that
+$(-1)^{n-1}\frac{(n-1)!}{2}\operatorname{ch}_s$ lifts to
+$[\mathrm{kgl},\Sigma^{2s,s}\mathrm H\Z]$
+(Remark~\ref{rem:chern-character}), though only up to the kernel of
+rationalization, whereas Proposition~\ref{prop:stable} constructs a map
+$b$ satisfying $2b=a$ integrally.
+
+\begin{thebibliography}{HJN$^{+}$25}
+\addcontentsline{toc}{section}{\refname}
+
+\bibitem[ABH26]{ABH} A. Asok, T. Bachmann and M. J. Hopkins, \href{https://arxiv.org/abs/2306.04631}{On $\mathbb P^1$-stabilization in unstable motivic homotopy theory}, arXiv:2306.04631v3 (2026); theorem numbers refer to this version.
+
+\bibitem[AF14]{AFSpheres} A. Asok and J. Fasel, \href{https://doi.org/10.1112/jtopol/jtt046}{Algebraic vector bundles on spheres}, J. Topol. \textbf{7} (2014), no.~3, 894--926.
+
+\bibitem[AFW20]{AFW} A. Asok, J. Fasel and B. Williams, \href{https://doi.org/10.1007/s00222-019-00907-z}{Motivic spheres and the image of the Suslin--Hurewicz map}, Invent. Math. \textbf{219} (2020), 39--73.
+
+\bibitem[Bac25]{Bachmann} T. Bachmann, \href{https://ems.press/journals/jems/articles/14297713}{The very effective covers of $\mathrm{KO}$ and $\mathrm{KGL}$ over Dedekind schemes}, J. Eur. Math. Soc. \textbf{27} (2025), 4705--4712.
+
+\bibitem[BH21]{BH} T. Bachmann and M. Hoyois, \href{https://arxiv.org/abs/1711.03061}{Norms in motivic homotopy theory}, Ast\'erisque \textbf{425} (2021).
+
+\bibitem[D{\'e}g18]{Deglise} F. D\'eglise, \href{https://arxiv.org/abs/1111.4203v3}{Orientation theory in arithmetic geometry}, in \emph{$K$-Theory---Proceedings of the International Colloquium, Mumbai, 2016}, Hindustan Book Agency, 2018, 239--347.
+
+\bibitem[DJK21]{DJK} F. D\'eglise, F. Jin and A. A. Khan, \href{https://doi.org/10.4171/JEMS/1094}{Fundamental classes in motivic homotopy theory}, J. Eur. Math. Soc. \textbf{23} (2021), 3935--3993.
+
+\bibitem[FS02]{FriedlanderSuslin} E. M. Friedlander and A. Suslin, \href{https://doi.org/10.1016/S0012-9593(02)01109-6}{The spectral sequence relating algebraic $K$-theory to motivic cohomology}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), 773--875.
+
+\bibitem[GL00]{GeisserLevine} T. Geisser and M. Levine, \href{https://www2.rikkyo.ac.jp/web/geisser/p-part.pdf}{The $K$-theory of fields in characteristic $p$}, Invent. Math. \textbf{139} (2000), 459--493.
+
+\bibitem[GL01]{GeisserLevineEt} T. Geisser and M. Levine, \href{https://doi.org/10.1515/crll.2001.006}{The Bloch--Kato conjecture and a theorem of Suslin--Voevodsky}, J. Reine Angew. Math. \textbf{530} (2001), 55--103.
+
+\bibitem[HJN{\etalchar{+}}25]{Hilbert} M. Hoyois, J. Jelisiejew, D. Nardin, B. Totaro and M. Yakerson, \href{https://arxiv.org/abs/2002.11439}{The Hilbert scheme of infinite affine space and algebraic $K$-theory}, J. Eur. Math. Soc. \textbf{27} (2025), 2037--2071.
+
+\bibitem[HK{\O}17]{HKO} M. Hoyois, S. Kelly and P. A. {\O}stv{\ae}r, \href{https://ems.press/journals/jems/articles/15092}{The motivic Steenrod algebra in positive characteristic}, J. Eur. Math. Soc. \textbf{19} (2017), 3813--3849.
+
+\bibitem[JP22]{JP} R. Joshua and P. Pelaez, \href{https://doi.org/10.2140/akt.2022.7.191}{The motivic Segal--Becker theorem for algebraic $K$-theory}, Ann. $K$-Theory \textbf{7} (2022), no.~1.
+
+\bibitem[Kah93]{KahnDuke} B. Kahn, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/Duke-comparaison.pdf}{Deux th\'eor\`emes de comparaison en cohomologie \'etale; applications}, Duke Math. J. \textbf{69} (1993), 137--165.
+
+\bibitem[Kah02]{Kahn} B. Kahn, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/localcorr.pdf}{$K$-theory of semi-local rings with finite coefficients and \'etale cohomology}, $K$-Theory \textbf{25} (2002), 99--139.
+
+\bibitem[LY26]{LiuYang} H. Liu and F. Yang, \href{https://arxiv.org/abs/2608.02510}{Adjacent non-stable layers in the $\A^1$-homotopy of the special linear tower}, arXiv:2608.02510 (2026).
+
+\bibitem[MS91]{MS} A. S. Merkurjev and A. A. Suslin, \href{https://www.mathnet.ru/eng/im1085}{The group $K_3$ for a field}, Math. USSR-Izv. \textbf{36} (1991), 541--565.
+
+\bibitem[MV99]{MV} F. Morel and V. Voevodsky, \href{https://doi.org/10.1007/BF02698831}{$\mathbb A^1$-homotopy theory of schemes}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{90} (1999), 45--143.
+
+\bibitem[NN26]{Navarro} A. Navarro Garmendia and J. Navarro Garmendia, \href{https://arxiv.org/abs/2611.41681}{Higher integral Riemann--Roch}, arXiv:2611.41681 (2026).
+
+\bibitem[NS90]{NS} Yu. P. Nesterenko and A. A. Suslin, \href{https://www.mathnet.ru/eng/im1233}{Homology of the full linear group over a local ring, and Milnor's $K$-theory}, Math. USSR-Izv. \textbf{34} (1990), 121--145.
+
+\bibitem[PS13]{PitschScherer} W. Pitsch and J. Scherer, \href{https://arxiv.org/abs/1112.4357}{Conjugation spaces and equivariant Chern classes}, Bull. Belg. Math. Soc. Simon Stevin \textbf{20} (2013), 77--90.
+
+\bibitem[Pus04]{Pushin} O. Pushin, \href{https://doi.org/10.1023/B:KTHE.0000031355.85701.d8}{Higher Chern classes and Steenrod operations in motivic cohomology}, $K$-Theory \textbf{31} (2004), 307--321.
+
+\bibitem[R{\"o}n23]{Rondigs} O. R\"ondigs, \href{https://doi.org/10.1007/s00222-023-01179-4}{Endomorphisms of the projective plane and the image of the Suslin--Hurewicz map}, Invent. Math. \textbf{232} (2023), 1161--1194.
+
+\bibitem[Sch94]{Scheiderer} C. Scheiderer, \href{https://doi.org/10.1007/BFb0074269}{Real and \'etale cohomology}, Lecture Notes in Math. \textbf{1588}, Springer, 1994.
+
+\bibitem[Sou79]{Soule} C. Soul\'e, \href{https://doi.org/10.1007/BF01389900}{$K$-th\'eorie des anneaux d'entiers de corps de nombres et cohomologie \'etale}, Invent. Math. \textbf{55} (1979), no.~3, 251--295.
+
+\bibitem[Sus83]{SuslinClosed} A. A. Suslin, \href{https://doi.org/10.1007/BF01394024}{On the $K$-theory of algebraically closed fields}, Invent. Math. \textbf{73} (1983), 241--245, and \href{https://doi.org/10.1016/0022-4049(84)90043-4}{On the $K$-theory of local fields}, J. Pure Appl. Algebra \textbf{34} (1984), 301--318.
+
+\bibitem[Sus84]{Suslin} A. A. Suslin, \href{https://doi.org/10.1007/BFb0072031}{Homology of $\GL_n$, characteristic classes and Milnor $K$-theory}, in \emph{Algebraic $K$-Theory, Number Theory, Geometry and Analysis}, Lecture Notes in Math. \textbf{1046}, Springer, 1984, 357--375.
+
+\bibitem[Sus03]{Grayson} A. A. Suslin, \href{https://www.mathnet.ru/eng/tm398}{On the Grayson spectral sequence}, Proc. Steklov Inst. Math. \textbf{241} (2003), 202--237.
+
+\bibitem[Tot92]{Totaro} B. Totaro, \href{https://www.math.ucla.edu/~totaro/papers/public_html/milnor.pdf}{Milnor $K$-theory is the simplest part of algebraic $K$-theory}, $K$-Theory \textbf{6} (1992), 177--189.
+
+\bibitem[Voe03]{VoevPowers} V. Voevodsky, \href{https://doi.org/10.1007/s10240-003-0009-z}{Reduced power operations in motivic cohomology}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{98} (2003), 1--57.
+
+\bibitem[Voe11]{BK} V. Voevodsky, \href{https://doi.org/10.4007/annals.2011.174.1.11}{On motivic cohomology with $\Z/l$-coefficients}, Ann. of Math. (2) \textbf{174} (2011), 401--438.
+
+\bibitem[Wei93]{WeibelC} C. Weibel, \href{https://sites.math.rutgers.edu/~weibel/archive/papers-dir/chernclass.pdf}{\'Etale Chern classes at the prime $2$}, in \emph{Algebraic $K$-Theory and Algebraic Topology}, NATO Adv. Sci. Inst. Ser. C \textbf{407}, Kluwer, 1993, 249--286.
+
+\bibitem[Wei13]{Kbook} C. Weibel, \emph{The $K$-book: An introduction to algebraic $K$-theory}, Graduate Studies in Mathematics \textbf{145}, American Mathematical Society, 2013; \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.V.pdf}{Chapter~V, \S11 and Exercise~11.8}, and \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}{Chapter~VI, \S3}.
+
+\end{thebibliography}
+\end{document}

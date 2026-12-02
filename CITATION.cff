@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the version of the preprint you used."
+title: "The image of the Suslin–Hurewicz homomorphism"
+authors:
+  - family-names: Feng
+    given-names: Mengzhudong
+    affiliation: Instanton AI
+  - family-names: Yin
+    given-names: Haoran
+    affiliation: University of Illinois Urbana-Champaign
+version: "1"
+date-released: 2026-12-02
+url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v1"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Feng
+      given-names: Mengzhudong
+    - family-names: Yin
+      given-names: Haoran
+  title: "The image of the Suslin–Hurewicz homomorphism"
+  year: 2026
+  notes: "Preprint, version 1, December 2, 2026."
+  url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v1"
