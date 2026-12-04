@@ -5,20 +5,24 @@ authors:
   - family-names: Feng
     given-names: Mengzhudong
     affiliation: Instanton AI
+  - family-names: Yang
+    given-names: Wei
   - family-names: Yin
     given-names: Haoran
     affiliation: University of Illinois Urbana-Champaign
-version: "1"
-date-released: 2026-12-02
-url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v1"
+version: "2"
+date-released: 2026-12-04
+url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v2"
 preferred-citation:
   type: unpublished
   authors:
     - family-names: Feng
       given-names: Mengzhudong
+    - family-names: Yang
+      given-names: Wei
     - family-names: Yin
       given-names: Haoran
   title: "The image of the Suslin–Hurewicz homomorphism"
   year: 2026
-  notes: "Preprint, version 1, December 2, 2026."
-  url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v1"
+  notes: "Preprint, version 2, December 4, 2026."
+  url: "https://github.com/timfeng-research/suslin-hurewicz/releases/tag/v2"
